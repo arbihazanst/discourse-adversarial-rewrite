@@ -1,6 +1,6 @@
 # Ringkasan hasil pilot 10 data
 
-Profil: **main**. Diperbarui: 2026-11-17T09:24:41+00:00.
+Profil: **main**. Diperbarui: 2026-11-17T08:32:52+00:00.
 
 ## Mulai membaca di sini
 
@@ -17,12 +17,12 @@ Profil: **main**. Diperbarui: 2026-11-17T09:24:41+00:00.
 
 | Defender | Tugas | Status | Original | Eligible | Flip valid | Invalid | Tetap SPAM |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| clef | baseline | COMPLETE | 10 | 5 |  |  |  |
-| clef | llm | COMPLETE | 10 | 5 | 0 | 1 | 4 |
-| clef | gan | COMPLETE | 10 | 5 | 0 | 5 | 0 |
-| d3 | baseline | COMPLETE | 10 | 4 |  |  |  |
-| d3 | llm | COMPLETE | 10 | 4 | 1 | 0 | 3 |
-| d3 | gan | COMPLETE | 10 | 4 | 0 | 4 | 0 |
+| clef | baseline | BELUM DIJALANKAN |  |  |  |  |  |
+| clef | llm | BELUM DIJALANKAN |  |  |  |  |  |
+| clef | gan | BELUM DIJALANKAN |  |  |  |  |  |
+| d3 | baseline | BELUM DIJALANKAN |  |  |  |  |  |
+| d3 | llm | BELUM DIJALANKAN |  |  |  |  |  |
+| d3 | gan | BELUM DIJALANKAN |  |  |  |  |  |
 
 **BELUM DIJALANKAN bukan hasil nol atau gagal.** CSV kosong/header-only berarti belum ada baris tersimpan untuk tahap tersebut. Status RUNNING/INCOMPLETE berarti ringkasan bisa belum memuat semua progres. Kolom Flip/Invalid/Tetap SPAM pada baseline tidak digunakan untuk menilai serangan.
 
@@ -37,9 +37,3 @@ Laporan ini adalah salinan baca dari hasil tersimpan, bukan checkpoint. Jangan m
 ## Arsip teknis (hanya bila diperlukan)
 
 Event log, respons mentah, CSV individual dan cache tetap berada di folder run asal agar resume dan audit tetap cocok. Lokasi hasil asli:
-- clef / baseline: [folder run](../pilot10_api_verified_baseline/clef).
-- clef / llm: [folder run](../pilot10_api_verified_gemma/clef).
-- clef / gan: [folder run](../pilot10_api_verified_gan/clef).
-- d3 / baseline: [folder run](../pilot10_api_verified_baseline/d3).
-- d3 / llm: [folder run](../pilot10_api_verified_gemma/d3).
-- d3 / gan: [folder run](../pilot10_api_verified_gan/d3).

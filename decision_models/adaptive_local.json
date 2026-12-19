@@ -2,16 +2,16 @@
   "profile": "main",
   "dataset": "dataset/paper_baseline3000.csv",
   "step1_bank": "dataset/paper_step1_bank.csv",
-  "output_dir": "outputs/direct_v1/full_llm",
-  "gan_output_dir": "outputs/direct_v1/full_gan",
+  "output_dir": "outputs/paper3000_validated_llm_v1",
+  "gan_output_dir": "outputs/paper3000_validated_gan_v1",
   "gan": {
     "resource_dir": ".cache/openattack_gan/AttackAssist.SGAN",
     "seed": 20261104
   },
   "attacker": {
-    "model": "google/gemma-3-27b-it",
-    "url": "http://127.0.0.1:11441/v1/chat/completions",
     "transport": "openai",
+    "url": "http://127.0.0.1:30007/v1/chat/completions",
+    "model": "google/gemma-3-27b-it",
     "revision": "",
     "key_env": "",
     "temperature": 0.0,
@@ -19,36 +19,37 @@
   },
   "defenders": {
     "clef": {
-      "model": "clef-flash-q4",
-      "url": "http://127.0.0.1:11439/v1/systemone",
       "transport": "direct",
+      "url": "http://127.0.0.1:30005/v1/systemone",
+      "model": "clef",
       "revision": "",
       "key_env": ""
     },
     "d3": {
-      "model": "d3-flash-q4",
-      "url": "http://127.0.0.1:11440/v1/systemone",
       "transport": "direct",
+      "url": "http://127.0.0.1:30006/v1/systemone",
+      "model": "d3",
       "revision": "",
       "key_env": ""
     }
   },
-  "default_model": "all",
+  "default_model": "clef",
   "active_models": [
     "clef",
     "d3"
   ],
-  "tool_pilot_output_dir": "outputs/direct_v1/pilot_baseline",
+  "tool_pilot_output_dir": "outputs/validated_baseline_pilot10_v1",
   "rewrite_evaluator": {
-    "model": "perplexity-ai/pplx-decider-flash-v1.2",
-    "url": "http://127.0.0.1:11438/v1/systemone",
-    "transport": "direct",
+    "transport": "tool",
+    "url": "https://llms.si-lab.org/api/chat/completions",
+    "model": "google/gemma-3-27b-it",
+    "tool_id": "server:pplxdeciderflash",
     "revision": "",
-    "key_env": "",
+    "key_env": "OWUI_API_KEY",
     "role": "pplx_validity",
     "rubric_version": "rewrite_validity_v1"
   },
   "protocol": "validity_gated_v1",
-  "tool_llm_pilot_output_dir": "outputs/direct_v1/pilot_llm",
-  "tool_gan_pilot_output_dir": "outputs/direct_v1/pilot_gan"
+  "tool_llm_pilot_output_dir": "outputs/validated_llm_pilot10_v1",
+  "tool_gan_pilot_output_dir": "outputs/validated_gan_pilot10_v1"
 }
