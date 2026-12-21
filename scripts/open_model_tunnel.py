@@ -8,6 +8,9 @@ from check_model_tunnel import default_profile, routes, tunnel
 def main():
     try:
         config = default_profile()
+        if not config.get('ssh'):
+            print("Profil tidak memakai tunnel SSH (endpoint gateway langsung). Tidak ada yang perlu dibuka.")
+            return 0
         with tunnel(config) as ssh:
             ports = ", ".join(str(urlsplit(r['url']).port) for r in routes(config).values())
             if ssh is None:

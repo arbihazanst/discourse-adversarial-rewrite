@@ -101,7 +101,7 @@ class PaperTests(unittest.TestCase):
         result=subprocess.run('cmd.exe /d /s /c "'+command+'"',cwd=menu.pipeline.ROOT.parent,
                               env=dict(os.environ,PYTHON=sys.executable),text=True,capture_output=True)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
-        self.assertIn('30007/v1/chat/completions',result.stdout)
+        self.assertIn('llms.deeptalk.id/v1/chat/completions',result.stdout)
 
 
 if __name__=='__main__':unittest.main()

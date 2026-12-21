@@ -1,6 +1,7 @@
 """Profile routing, revision fallback, and tunnel lifecycle regression tests."""
 import copy
 import json
+import os
 import unittest
 from unittest.mock import Mock, patch
 
@@ -13,25 +14,32 @@ class ConnectionTests(unittest.TestCase):
     def setUp(self):
         self.main=json.loads((core.ROOT/'decision_models/adaptive_main.json').read_text())
         self.exp=json.loads((core.ROOT/'experimenting/adaptive_config.json').read_text())
+        key=patch.dict(os.environ,{'DEEPTALK_API_KEY':'test-key'}); key.start(); self.addCleanup(key.stop)
 
     def test_main_never_starts_ssh(self):
         with patch.object(connection.subprocess,'Popen') as start, patch.object(connection,'listening') as probe:
-            with connection.tunnel(self.main) as proc:self.assertIsNone(proc)
+            for config in (self.main,self.exp):
+                with connection.tunnel(config) as proc:self.assertIsNone(proc)
             start.assert_not_called()
             probe.assert_not_called()
 
     def test_missing_forwards_use_server_ports_and_existing_ports_are_reused(self):
+        # Profiles now use the gateway; keep covering the SSH fallback with an explicit tunnel profile.
+        exp=copy.deepcopy(self.exp)
+        for name,route in connection.routes(exp).items():
+            route['url']=f'http://127.0.0.1:{dict(pplx=11438,clef=11439,d3=11440,gemma=11441)[name]}/v1/x'
+        exp['ssh']=dict(destination='user@host',port=22,remote_ports=dict(pplx=11438,clef=11439,d3=11440,gemma=11441))
         proc=Mock()
         proc.poll.return_value=None
         with patch.object(connection,'listening',side_effect=[True,False,False,True,True,True]),patch.object(connection.subprocess,'Popen',return_value=proc) as start:
-            with connection.tunnel(self.exp):
+            with connection.tunnel(exp):
                 command=start.call_args.args[0]
                 self.assertEqual([command[i+1] for i,s in enumerate(command) if s=='-L'],
                                  ['127.0.0.1:11439:127.0.0.1:11439','127.0.0.1:11440:127.0.0.1:11440'])
                 proc.terminate.assert_not_called()
             proc.terminate.assert_called_once()
         with patch.object(connection,'listening',return_value=True),patch.object(connection.subprocess,'Popen') as start:
-            with connection.tunnel(self.exp):pass
+            with connection.tunnel(exp):pass
             start.assert_not_called()
 
     def test_empty_revision_has_stable_identity_offline_and_live(self):

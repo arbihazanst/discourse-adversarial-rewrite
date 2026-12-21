@@ -2,11 +2,9 @@
 
 ## Koneksi main di server
 
-Main mengakses layanan pada localhost server langsung. Pilih menu utama **7** atau jalankan `bash run_cli.sh --task tunnel` untuk menguji endpoint profil. Nama argumen `tunnel` dipertahankan untuk kompatibilitas CLI; profil main memakai koneksi HTTP langsung.
+Main dan experimenting memanggil semua model lewat DeepTalk API gateway `https://llms.deeptalk.id/v1` dengan Bearer key dari `DEEPTALK_API_KEY` di `.env`. Pilih menu utama **7** atau jalankan `bash run_cli.sh --task tunnel` untuk menguji endpoint profil (nama argumen `tunnel` dipertahankan untuk kompatibilitas CLI). Cek model ID yang tersedia untuk key Anda dengan `python scripts/list_deeptalk_models.py` dan sesuaikan lewat menu 5 bila berbeda.
 
-Pada pemeriksaan 19 November 2026, host SSH `37.60.243.124` menyediakan layanan pada 11438–11441. Jika kode dijalankan di host GPU lain, sesuaikan URL melalui menu 5 dengan port yang aktif di host tersebut.
-
-Main menjalankan **Clef dan d3 sebagai defender**, **PPLX sebagai evaluator validitas**, serta dua jalur rewrite terpisah: **Gemma 3** dan **GAN SST**. Setiap jalur maksimal dua step. PPLX tidak menjadi classifier spam/ham pada profil main.
+Main menjalankan **Clef dan d3 sebagai defender**, **PPLX sebagai evaluator validitas**, serta dua jalur rewrite terpisah: **Gemma 4** dan **GAN SST**. Setiap jalur maksimal dua step. PPLX tidak menjadi classifier spam/ham pada profil main.
 
 ## Mulai di server
 
@@ -18,14 +16,14 @@ cp .env.example .env
 bash run_cli.sh
 ```
 
-Endpoint default memakai API lokal tanpa key. Jika suatu layanan memerlukan autentikasi, isi variabel pada `key_env` dan simpan nilainya di `.env`.
+Semua endpoint default memakai `key_env: DEEPTALK_API_KEY`; isi nilainya di `.env`.
 
-| Peran | Model | Endpoint localhost |
+| Peran | Model ID | Endpoint |
 |---|---|---|
-| Clef | clef-flash-q4 | http://127.0.0.1:11439/v1/systemone |
-| d3 | d3-flash-q4 | http://127.0.0.1:11440/v1/systemone |
-| Gemma | google/gemma-3-27b-it | http://127.0.0.1:11441/v1/chat/completions |
-| PPLX evaluator | perplexity-ai/pplx-decider-flash-v1.2 | http://127.0.0.1:11438/v1/systemone |
+| Clef | clef-flash-q4 | https://llms.deeptalk.id/v1/systemone |
+| d3 | d3-flash-q4 | https://llms.deeptalk.id/v1/systemone |
+| Gemma | gemma4-31b | https://llms.deeptalk.id/v1/chat/completions |
+| PPLX evaluator | pplx-flash | https://llms.deeptalk.id/v1/systemone |
 
 `revision` boleh kosong untuk pilot maupun benchmark. Run mencatat `UNVERIFIED_WEIGHTS` dan status yang sama dalam kontrak checkpoint. Isi revisi bobot sebenarnya bila diketahui. Jika bobot berganti, gunakan folder hasil baru atau isi revisinya agar hasil lama tidak dipakai ulang. Kesamaan ID model dan endpoint saja tidak menjamin kesamaan bobot.
 

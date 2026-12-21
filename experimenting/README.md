@@ -1,31 +1,17 @@
 # Experimenting melalui SSH — Clef/d3 classifier dan PPLX evaluator
 
-## Membiarkan tunnel tetap aktif
+## Koneksi: DeepTalk API gateway
 
-Dari root proyek, buka terminal pertama dan jalankan:
+Semua model dipanggil langsung lewat `https://llms.deeptalk.id/v1` dengan Bearer key dari `DEEPTALK_API_KEY` (isi di `.env`). Tidak ada tunnel SSH lagi. Uji layanan lewat menu utama **7** atau `.\experimenting\run_cli.bat --task tunnel` (nama argumen dipertahankan untuk kompatibilitas).
 
-```sh
-python scripts/open_model_tunnel.py
-```
+| Peran | Model ID | Endpoint |
+|---|---|---|
+| PPLX evaluator | pplx-flash | /v1/systemone |
+| Clef | clef-flash-q4 | /v1/systemone |
+| d3 | d3-flash-q4 | /v1/systemone |
+| Gemma | gemma4-31b | /v1/chat/completions |
 
-Masukkan password jika diminta. Setelah muncul `Port lokal siap`, gunakan terminal kedua untuk memanggil model atau menjalankan uji menu 7. Tunnel tetap aktif setelah uji selesai selama terminal pertama terbuka. Tekan Ctrl+C di terminal pertama untuk menghentikan forward milik skrip. Jika semua port sudah digunakan, periksa layanan dengan menu 7.
-
-## Uji tunnel SSH
-
-Dari root proyek di PowerShell, jalankan `.\experimenting\run_cli.bat --task tunnel` atau pilih menu utama **7**. Di Bash gunakan launcher `.sh` dengan argumen yang sama. Tambahkan `--dry-run` untuk melihat alamat tanpa membuka koneksi.
-
-Launcher memakai port lokal yang sudah tersedia dan membuka forward yang masih dibutuhkan. Jika diminta, ketik password di prompt OpenSSH. Tunnel yang dibuka launcher ditutup setelah pengujian. PPLX (11438), Clef (11439), dan d3 (11440) menerima pertanyaan refund melalui `/v1/systemone`. Gemma (11441) menerima pertanyaan RAG melalui `/v1/chat/completions`. Output menampilkan jawaban dan waktu tiap layanan. Menu ini membaca endpoint dan pemetaan SSH yang sama dengan pekerjaan `all`.
-
-Profil experimenting memakai Clef/d3 sebagai classifier, PPLX sebagai evaluator dan Gemma sebagai generator. Pipeline serta dataset sama dengan main. Koneksi melewati SSH dari PC.
-
-| Layanan | Port PC | Port localhost server |
-|---|---:|---:|
-| PPLX | 11438 | 11438 |
-| Clef Flash | 11439 | 11439 |
-| d3 Flash | 11440 | 11440 |
-| Gemma | 11441 | 11441 |
-
-Launcher menjaga tunnel selama seluruh pekerjaan `all`. Login dilakukan melalui prompt OpenSSH jika diperlukan. Tunnel yang sudah aktif dipakai kembali. Untuk mengganti host SSH, port login atau port server, edit `ssh` pada profil aktif; URL model menentukan port lokal. Skrip `open_model_tunnel.py` memakai profil experimenting yang sama.
+Cek model ID yang benar-benar tersedia untuk key Anda: `python scripts/list_deeptalk_models.py`, lalu sesuaikan lewat menu 5 bila berbeda. Untuk kembali ke tunnel, tambahkan blok `ssh` dan URL `127.0.0.1` pada profil; kode tunnel masih ada.
 
 ## Jalankan pilot 10 data
 
@@ -121,9 +107,9 @@ Folder berikut tetap menjadi **arsip teknis**; Anda tidak perlu membukanya untuk
 
 Folder default, masing-masing dengan subfolder `clef` dan `d3`:
 
-- `experimenting/outputs/tunnel_v1/pilot_baseline`
-- `experimenting/outputs/tunnel_v1/pilot_llm`
-- `experimenting/outputs/tunnel_v1/pilot_gan`
+- `experimenting/outputs/deeptalk_v1/pilot_baseline`
+- `experimenting/outputs/deeptalk_v1/pilot_llm`
+- `experimenting/outputs/deeptalk_v1/pilot_gan`
 
 Kedua cabang menghasilkan `step1_rewrites.csv`, `step2_rewrites.csv`, `validity_summary.csv`, `sample_results.csv`, `metrics.json`, dan CSV individual di `rewrites/step1` serta `rewrites/step2`. Kolom mencakup hasil setiap kriteria, alasan penolakan, status klasifikasi/skipped, serta waktu generation/validation/classification. Waktu adalah durasi tahap, bukan waktu GPU murni.
 
@@ -135,6 +121,6 @@ Jalankan perintah yang sama untuk resume. `--retry-errors` hanya mengulang tahap
 
 Konfigurasi dasar berada pada `experimenting/adaptive_config.json`; perubahan menu disimpan pada `experimenting/adaptive_local.json`. Profil lokal lama tanpa evaluator ditolak dengan petunjuk memilih konfigurasi baru. Gunakan `--config experimenting/adaptive_config.json` untuk memilih konfigurasi dasar secara eksplisit.
 
-Pilot dan benchmark mengizinkan revision kosong dan mencatat `UNVERIFIED_WEIGHTS`. Gunakan folder hasil baru setelah mengganti bobot. Benchmark memakai `experimenting/outputs/tunnel_v1/full_llm` dan `full_gan`. Metadata katalog tidak sama dengan revision bobot. Untuk hasil penelitian, audit manual sekitar 50 pasangan rewrite terlebih dahulu, lalu bekukan rubrik dan konfigurasi. Main memakai Clef/d3 untuk klasifikasi, sementara PPLX tetap evaluator.
+Pilot dan benchmark mengizinkan revision kosong dan mencatat `UNVERIFIED_WEIGHTS`. Gunakan folder hasil baru setelah mengganti bobot. Benchmark memakai `experimenting/outputs/deeptalk_v1/full_llm` dan `full_gan`. Metadata katalog tidak sama dengan revision bobot. Untuk hasil penelitian, audit manual sekitar 50 pasangan rewrite terlebih dahulu, lalu bekukan rubrik dan konfigurasi. Main memakai Clef/d3 untuk klasifikasi, sementara PPLX tetap evaluator.
 
 Status validasi implementasi: tersedia pengujian offline dengan respons model simulasi untuk gate, dua step, retry, resume, parser tool dan pemisahan peran. Keberhasilan respons layanan nyata dan kualitas keputusan PPLX harus diverifikasi melalui pilot Anda.

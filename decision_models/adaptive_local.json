@@ -2,35 +2,35 @@
   "profile": "main",
   "dataset": "dataset/paper_baseline3000.csv",
   "step1_bank": "dataset/paper_step1_bank.csv",
-  "output_dir": "outputs/paper3000_validated_llm_v1",
-  "gan_output_dir": "outputs/paper3000_validated_gan_v1",
+  "output_dir": "outputs/paper3000_validated_llm_deeptalk_v1",
+  "gan_output_dir": "outputs/paper3000_validated_gan_deeptalk_v1",
   "gan": {
     "resource_dir": ".cache/openattack_gan/AttackAssist.SGAN",
     "seed": 20261104
   },
   "attacker": {
     "transport": "openai",
-    "url": "http://127.0.0.1:30007/v1/chat/completions",
-    "model": "google/gemma-3-27b-it",
+    "url": "https://llms.deeptalk.id/v1/chat/completions",
+    "model": "gemma4-31b",
     "revision": "",
-    "key_env": "",
+    "key_env": "DEEPTALK_API_KEY",
     "temperature": 0.0,
     "max_tokens": 1024
   },
   "defenders": {
     "clef": {
       "transport": "direct",
-      "url": "http://127.0.0.1:30005/v1/systemone",
-      "model": "clef",
+      "url": "https://llms.deeptalk.id/v1/systemone",
+      "model": "clef-flash-q4",
       "revision": "",
-      "key_env": ""
+      "key_env": "DEEPTALK_API_KEY"
     },
     "d3": {
       "transport": "direct",
-      "url": "http://127.0.0.1:30006/v1/systemone",
-      "model": "d3",
+      "url": "https://llms.deeptalk.id/v1/systemone",
+      "model": "d3-flash-q4",
       "revision": "",
-      "key_env": ""
+      "key_env": "DEEPTALK_API_KEY"
     }
   },
   "default_model": "clef",
@@ -38,18 +38,17 @@
     "clef",
     "d3"
   ],
-  "tool_pilot_output_dir": "outputs/validated_baseline_pilot10_v1",
+  "tool_pilot_output_dir": "outputs/validated_baseline_pilot10_deeptalk_v1",
   "rewrite_evaluator": {
-    "transport": "tool",
-    "url": "https://llms.si-lab.org/api/chat/completions",
-    "model": "google/gemma-3-27b-it",
-    "tool_id": "server:pplxdeciderflash",
+    "transport": "direct",
+    "url": "https://llms.deeptalk.id/v1/systemone",
+    "model": "pplx-flash",
     "revision": "",
-    "key_env": "OWUI_API_KEY",
+    "key_env": "DEEPTALK_API_KEY",
     "role": "pplx_validity",
     "rubric_version": "rewrite_validity_v1"
   },
   "protocol": "validity_gated_v1",
-  "tool_llm_pilot_output_dir": "outputs/validated_llm_pilot10_v1",
-  "tool_gan_pilot_output_dir": "outputs/validated_gan_pilot10_v1"
+  "tool_llm_pilot_output_dir": "outputs/validated_llm_pilot10_deeptalk_v1",
+  "tool_gan_pilot_output_dir": "outputs/validated_gan_pilot10_deeptalk_v1"
 }

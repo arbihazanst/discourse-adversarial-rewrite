@@ -118,7 +118,7 @@ class CliTests(unittest.TestCase):
                 result=subprocess.run([BASH,file.as_posix(),'--show'],env=env,cwd=folder,capture_output=True,text=True)
                 self.assertEqual(result.returncode,0,result.stdout+result.stderr)
                 self.assertIn('DECISION RESEARCH | '+profile,result.stdout)
-                self.assertIn('google/gemma-3-27b-it',result.stdout)
+                self.assertIn('gemma4-31b',result.stdout)
 
     @unittest.skipUnless(os.name=='nt','Windows launchers')
     def test_batch_launchers_from_another_directory(self):
