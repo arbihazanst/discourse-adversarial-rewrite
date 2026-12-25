@@ -31,7 +31,10 @@ if tmux has-session -t "$session" 2>/dev/null; then
 fi
 mkdir -p "$root/logs"
 log="$root/logs/full_${profile}_$(date +%Y%m%d_%H%M%S).log"
-tmux new-session -d -s "$session" -c "$root" "bash '$root/run_full_tmux.sh' --inside '$launcher' '$log'"
+# Pin the interpreter of this shell (e.g. an active .venv); an already running tmux server would not inherit it.
+python_bin="${PYTHON:-$(command -v python || command -v python3)}"
+tmux new-session -d -s "$session" -c "$root" "PYTHON='$python_bin' EXPERIMENT_PYTHON='$python_bin' bash '$root/run_full_tmux.sh' --inside '$launcher' '$log'"
+echo "Python: $python_bin"
 echo "Berjalan di tmux sesi $session"
 echo "  Lihat progres : tmux attach -t $session   (keluar tanpa menghentikan: Ctrl+B lalu D)"
 echo "  Log           : $log"
