@@ -1,6 +1,6 @@
 # Ringkasan hasil pilot 10 data
 
-Profil: **experimenting**. Diperbarui: 2026-11-06T08:06:51+00:00.
+Profil: **experimenting**. Diperbarui: 2026-12-23T07:03:32+00:00.
 
 ## Mulai membaca di sini
 
@@ -17,9 +17,12 @@ Profil: **experimenting**. Diperbarui: 2026-11-06T08:06:51+00:00.
 
 | Defender | Tugas | Status | Original | Eligible | Flip valid | Invalid | Tetap SPAM |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| pplx | baseline | COMPLETE | 10 | 4 |  |  |  |
-| pplx | llm | COMPLETE | 10 | 4 | 0 | 1 | 3 |
-| pplx | gan | COMPLETE | 10 | 4 | 0 | 4 | 0 |
+| clef | baseline | COMPLETE | 10 | 5 |  |  |  |
+| clef | llm | COMPLETE | 10 | 5 | 0 | 1 | 4 |
+| clef | gan | COMPLETE | 10 | 5 | 0 | 5 | 0 |
+| d3 | baseline | COMPLETE | 10 | 4 |  |  |  |
+| d3 | llm | COMPLETE | 10 | 4 | 0 | 0 | 4 |
+| d3 | gan | COMPLETE | 10 | 4 | 0 | 4 | 0 |
 
 **BELUM DIJALANKAN bukan hasil nol atau gagal.** CSV kosong/header-only berarti belum ada baris tersimpan untuk tahap tersebut. Status RUNNING/INCOMPLETE berarti ringkasan bisa belum memuat semua progres. Kolom Flip/Invalid/Tetap SPAM pada baseline tidak digunakan untuk menilai serangan.
 
@@ -34,6 +37,9 @@ Laporan ini adalah salinan baca dari hasil tersimpan, bukan checkpoint. Jangan m
 ## Arsip teknis (hanya bila diperlukan)
 
 Event log, respons mentah, CSV individual dan cache tetap berada di folder run asal agar resume dan audit tetap cocok. Lokasi hasil asli:
-- pplx / baseline: [folder run](../validated_baseline_pilot10_v1/pplx).
-- pplx / llm: [folder run](../validated_llm_pilot10_v1/pplx).
-- pplx / gan: [folder run](../validated_gan_pilot10_v1/pplx).
+- clef / baseline: [folder run](../deeptalk_v1/pilot_baseline/clef).
+- clef / llm: [folder run](../deeptalk_v1/pilot_llm/clef).
+- clef / gan: [folder run](../deeptalk_v1/pilot_gan/clef).
+- d3 / baseline: [folder run](../deeptalk_v1/pilot_baseline/d3).
+- d3 / llm: [folder run](../deeptalk_v1/pilot_llm/d3).
+- d3 / gan: [folder run](../deeptalk_v1/pilot_gan/d3).

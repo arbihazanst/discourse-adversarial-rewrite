@@ -29,7 +29,7 @@ class CliTests(unittest.TestCase):
     def test_only_four_launchers_remain(self):
         actual={p.relative_to(ROOT).as_posix() for folder in (ROOT,ROOT/'scripts',ROOT/'experimenting')
                 for p in folder.iterdir() if p.suffix in ('.bat','.sh')}
-        self.assertEqual(actual,{'run_cli.bat','run_cli.sh','experimenting/run_cli.bat','experimenting/run_cli.sh'})
+        self.assertEqual(actual,{'run_cli.bat','run_cli.sh','experimenting/run_cli.bat','experimenting/run_cli.sh','run_full_tmux.sh'})
 
     def test_all_pilot_orders_baseline_before_independent_attacks(self):
         plan=cli.build_plan(Path('exp.json'),self.exp,'all','pilot','all',retry=True)

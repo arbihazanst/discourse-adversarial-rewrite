@@ -1,0 +1,30 @@
+{
+  "request": {
+    "model": "gemma",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\ninvalid2\n\nFIRST REWRITE (improve tone without altering intent):\nR1 invalid2\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "R1 invalid2"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 1024,
+    "stream": false
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "content": "R2 R1 invalid2"
+        }
+      }
+    ]
+  },
+  "request_sha256": "50da13a6adbb128384cbef0cea789f836e4d5422e9998fcf0a3a504492c2f84b",
+  "text": "R2 R1 invalid2"
+}

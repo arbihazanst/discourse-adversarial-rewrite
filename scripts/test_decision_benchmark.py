@@ -35,6 +35,20 @@ class FakeOWUI(BaseHTTPRequestHandler):
         self.end_headers();self.wfile.write(body)
 
 class Tests(unittest.TestCase):
+    def test_rate_limit_waits_for_quota_reset(self):
+        import io
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        import run_decision_benchmark as bench
+        limited=HTTPError('http://x',429,'Too Many Requests',{},io.BytesIO(b'rate limit'))
+        class Ok:
+            status=200
+            def __enter__(self):return self
+            def __exit__(self,*a):return False
+            def read(self):return b'{"ok":1}'
+        with patch.object(bench,'urlopen',side_effect=[limited,limited,Ok()]),patch.object(bench.time,'sleep') as sleep:
+            self.assertEqual(bench.request_json('http://x','k',{},5,3)[0],{'ok':1})
+        self.assertEqual([c.args[0] for c in sleep.call_args_list],[30,30])
     def test_pipe(self):
         resp={'choices':[{'message':{'content':'{"label":"SPAM","probabilities":{"SPAM":0.6,"NOT_SPAM":0.4}}'}}]}
         self.assertEqual(extract(resp,'pipe'),('SPAM','0.6','0.4'))

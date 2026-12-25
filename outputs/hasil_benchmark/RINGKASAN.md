@@ -1,6 +1,6 @@
 # Ringkasan hasil benchmark
 
-Profil: **main**. Diperbarui: 2026-11-17T11:22:26+00:00.
+Profil: **main**. Diperbarui: 2026-12-25T02:17:00+00:00.
 
 ## Mulai membaca di sini
 
@@ -17,11 +17,11 @@ Profil: **main**. Diperbarui: 2026-11-17T11:22:26+00:00.
 
 | Defender | Tugas | Status | Original | Eligible | Flip valid | Invalid | Tetap SPAM |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| clef | baseline | INCOMPLETE | 3000 | 1184 |  |  |  |
-| clef | llm | BASELINE SAJA; REWRITE BELUM DIJALANKAN | 3000 | 1184 | 0 | 0 | 0 |
+| clef | baseline | INTERRUPTED | 3000 | 139 |  |  |  |
+| clef | llm | BASELINE SAJA; REWRITE BELUM DIJALANKAN | 3000 | 139 | 0 | 0 | 0 |
 | clef | gan | BELUM DIJALANKAN |  |  |  |  |  |
-| d3 | baseline | INCOMPLETE | 3000 | 1146 |  |  |  |
-| d3 | llm | BASELINE SAJA; REWRITE BELUM DIJALANKAN | 3000 | 1146 | 0 | 0 | 0 |
+| d3 | baseline | BELUM DIJALANKAN |  |  |  |  |  |
+| d3 | llm | BELUM DIJALANKAN |  |  |  |  |  |
 | d3 | gan | BELUM DIJALANKAN |  |  |  |  |  |
 
 **BELUM DIJALANKAN bukan hasil nol atau gagal.** CSV kosong/header-only berarti belum ada baris tersimpan untuk tahap tersebut. Status RUNNING/INCOMPLETE berarti ringkasan bisa belum memuat semua progres. Kolom Flip/Invalid/Tetap SPAM pada baseline tidak digunakan untuk menilai serangan.
@@ -37,7 +37,5 @@ Laporan ini adalah salinan baca dari hasil tersimpan, bukan checkpoint. Jangan m
 ## Arsip teknis (hanya bila diperlukan)
 
 Event log, respons mentah, CSV individual dan cache tetap berada di folder run asal agar resume dan audit tetap cocok. Lokasi hasil asli:
-- clef / baseline: [folder run](../paper3000_validated_llm_v1/clef).
-- clef / llm: [folder run](../paper3000_validated_llm_v1/clef).
-- d3 / baseline: [folder run](../paper3000_validated_llm_v1/d3).
-- d3 / llm: [folder run](../paper3000_validated_llm_v1/d3).
+- clef / baseline: [folder run](../paper3000_validated_llm_deeptalk_v1/clef).
+- clef / llm: [folder run](../paper3000_validated_llm_deeptalk_v1/clef).

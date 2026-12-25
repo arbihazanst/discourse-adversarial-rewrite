@@ -250,6 +250,7 @@ def request_json(url, key, payload, timeout, attempts):
     request = Request(url, method="POST", data=raw, headers=headers)
     start = time.perf_counter()
     for idx in range(attempts):
+        code = None
         try:
             with urlopen(request, timeout=timeout) as resp:
                 content = resp.read()
@@ -266,7 +267,8 @@ def request_json(url, key, payload, timeout, attempts):
                 raise RuntimeError(f"Network/timeout: {exc}") from exc
         except (ValueError, UnicodeError) as exc:
             raise RuntimeError(f"Invalid API JSON: {exc}") from exc
-        time.sleep(min(2 ** idx, 12))
+        # shortcut: gateway token quota resets per minute; two 30 s waits span one reset
+        time.sleep(30 if code == 429 else min(2 ** idx, 12))
     raise RuntimeError("Unreachable retry state")
 
 
