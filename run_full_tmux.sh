@@ -23,7 +23,7 @@ case "$profile" in
   main) launcher=run_cli.sh ;;
   *) echo "Profil harus experimenting atau main" >&2; exit 2 ;;
 esac
-command -v tmux >/dev/null || { echo "tmux belum terpasang (apt install tmux)" >&2; exit 1; }
+command -v tmux >/dev/null || { echo "tmux belum terpasang (sudo dnf install tmux, atau sudo apt install tmux)" >&2; exit 1; }
 session="decision_full_$profile"
 if tmux has-session -t "$session" 2>/dev/null; then
   echo "Sesi $session masih ada. Lihat: tmux attach -t $session"
