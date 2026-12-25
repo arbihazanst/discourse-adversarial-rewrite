@@ -101,6 +101,7 @@ def check(dry=False, config=None):
             if chat:
                 body = dict(model=route['model'],messages=[dict(role='user',content='Explain Retrieval-Augmented Generation in two sentences.')],
                             temperature=0.2,max_tokens=route.get('max_tokens',150),stream=False)
+                if route.get('chat_template_kwargs'):body['chat_template_kwargs']=route['chat_template_kwargs']
             else:
                 body = dict(model=route['model'],state='The customer requests a refund for a duplicate payment.',
                             questions={'department':dict(type='choice',instructions='Select the responsible department.',criteria=DEPARTMENTS)})

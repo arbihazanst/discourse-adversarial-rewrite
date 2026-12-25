@@ -231,8 +231,10 @@ def generation_payload(config,prompt,text):
     if config['transport']=='ollama_chat':
         return {'model':config['model'],'messages':messages,'stream':False,
                 'options':{'temperature':config['temperature'],'num_predict':config['max_tokens']}}
-    return {'model':config['model'],'messages':messages,'temperature':config['temperature'],
-            'max_tokens':config['max_tokens'],'stream':False}
+    payload={'model':config['model'],'messages':messages,'temperature':config['temperature'],
+             'max_tokens':config['max_tokens'],'stream':False}
+    if config.get('chat_template_kwargs'):payload['chat_template_kwargs']=config['chat_template_kwargs']
+    return payload
 
 
 def validate_rewrite(text):

@@ -67,6 +67,16 @@ class ConnectionTests(unittest.TestCase):
         self.assertEqual(body['model'],'clef-flash-q4')
         self.assertEqual(body['state'],'test email')
 
+    def test_gemma_thinking_disabled_in_rewrite_and_check(self):
+        local=json.loads((core.ROOT/'decision_models/adaptive_local.json').read_text())
+        for config in (self.main,self.exp,local):
+            body=core.generation_payload(config['attacker'],'prompt','email')
+            self.assertEqual(body['chat_template_kwargs'],{'enable_thinking':False})
+        with patch.object(connection,'request_json',return_value=({'answers':{'department':{'choice':'billing'}},'choices':[{'message':{'content':'ok'}}]},200,1,'t')) as call:
+            connection.check(config=self.main)
+        chat=[c.args[2] for c in call.call_args_list if 'messages' in c.args[2]]
+        self.assertEqual(chat[0]['chat_template_kwargs'],{'enable_thinking':False})
+
     def test_main_check_uses_local_server_endpoints(self):
         def fake(url,key,body,timeout,attempts):
             response=({'choices':[{'message':{'content':'Test reply'}}]} if 'messages' in body
