@@ -35,6 +35,7 @@ Incomplete runs do not receive a final ASR/robust accuracy or effective ASR. Ins
 The supplied papers describe SBERT without naming an exact checkpoint, and the inspected source folder does not provide the BLEU/ROUGE/SBERT scoring implementation. Therefore the metric families and formulas are reproduced, but exact numeric equivalence to the historical similarity tables is not claimed.
 
 - Default SBERT is `sentence-transformers/all-MiniLM-L6-v2`, pinned to commit `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. This is a documented implementation choice, not an attribution to the paper. Override with `--sbert-model` and its immutable `--sbert-revision` to use a recovered original checkpoint.
+- The paper's historical LLM and GAN similarity scores were recomputed with the same encoder. The script, per-email scores and t-tests are in `analysis/sbert/`.
 - The encoder's own maximum sequence length is retained. Original/rewrite truncation flags are saved; long-email scores may represent only the encoded prefix. Model revision, maximum length, device, and package versions are recorded in `evaluation.json` and the cache identity.
 - Lexical/content scoring lowercases and tokenizes using `[a-zA-Z0-9]+`. The keyword top-10 procedure and small stopword set match `content_retention_analysis_all_models.py`. Empty keyword sets are missing rather than the archive's zero; missing data is never silently treated as lost content.
 - ROUGE-L uses these same normalized tokens, without stemming. BLEU uses the explicit settings above; these details were unspecified in the paper.
