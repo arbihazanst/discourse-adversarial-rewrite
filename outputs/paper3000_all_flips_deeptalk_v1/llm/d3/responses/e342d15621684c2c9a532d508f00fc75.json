@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: I love to bang her\n\n\nGrow longer and harder with our all natural supplement. http://www.waitdeal.com/\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: Natural Supplement Offer\n\nOur all-natural supplement is designed to increase length and hardness. http://www.waitdeal.com/\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: Natural Supplement Offer\n\nOur all-natural supplement is designed to increase length and hardness. http://www.waitdeal.com/"
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-3CwQJ44rqMUjEwU5ADgrdu7IT8oBYmAJ",
+    "created": 1798491635,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Information regarding natural supplement\n\nAn all-natural supplement for length and hardness is available at http://www.waitdeal.com/",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 29,
+      "prompt_tokens": 285,
+      "total_tokens": 314,
+      "prompt_tokens_details": {
+        "cached_tokens": 43
+      }
+    },
+    "timings": {
+      "cache_n": 43,
+      "prompt_n": 242,
+      "prompt_ms": 472.566,
+      "prompt_per_token_ms": 1.9527520661157023,
+      "prompt_per_second": 512.0977810506893,
+      "predicted_n": 29,
+      "predicted_ms": 914.922,
+      "predicted_per_token_ms": 32.675785714285716,
+      "predicted_per_second": 30.603701736322876
+    }
+  },
+  "request_sha256": "988970322928a64512b1e5d059cc8060fef2cac20fa200ea6af8b5c6f9583d81",
+  "text": "Subject: Information regarding natural supplement\n\nAn all-natural supplement for length and hardness is available at http://www.waitdeal.com/"
+}

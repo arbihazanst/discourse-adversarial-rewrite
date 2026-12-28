@@ -1,0 +1,35 @@
+{
+  "protocol": "all_flips_v1",
+  "attack_kind": "llm",
+  "defender": {
+    "transport": "direct",
+    "url": "https://llms.deeptalk.id/v1/systemone",
+    "model": "d3-flash-q4",
+    "revision": "UNVERIFIED_WEIGHTS",
+    "key_env": "DEEPTALK_API_KEY",
+    "revision_status": "UNVERIFIED_WEIGHTS"
+  },
+  "attacker": {
+    "transport": "openai",
+    "url": "https://llms.deeptalk.id/v1/chat/completions",
+    "model": "gemma4-31b",
+    "revision": "UNVERIFIED_WEIGHTS",
+    "key_env": "DEEPTALK_API_KEY",
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "revision_status": "UNVERIFIED_WEIGHTS"
+  },
+  "source_run": "/home/rinaldi/experiments/discourse-adversarial-rewrite/outputs/paper3000_validated_llm_deeptalk_v1/d3",
+  "source_identities": {
+    "baseline": "1eb60f4379caccf5c39282ab40f65fcb4255317f3d0711d7bd70caa9933b36b4",
+    "attack": "4607f4e14e238798f1d819d8d8954373e7b530c43b969ff2b98798f67058f0ed"
+  },
+  "identities": {
+    "baseline": "1eb60f4379caccf5c39282ab40f65fcb4255317f3d0711d7bd70caa9933b36b4",
+    "attack": "105cbeab5ad87906751dfbf6c864c17ce6de4315fd3f9a4773a22b705fff1931"
+  },
+  "attacked": 1146
+}

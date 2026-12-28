@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: Finest harvey proposition\n\nbuy,  prescriptions safe and effective check out here\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: Prescription offer\n\nPrescriptions are available for purchase. Please review the details here.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: Prescription offer\n\nPrescriptions are available for purchase. Please review the details here."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-09QrFNy1ZA9AOx0wlHkStGyNkJK5q3g9",
+    "created": 1798490415,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Information regarding prescriptions\n\nPrescriptions are available for purchase. Further information can be found here.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 21,
+      "prompt_tokens": 256,
+      "total_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 255,
+      "prompt_ms": 498.127,
+      "prompt_per_token_ms": 1.9534392156862745,
+      "prompt_per_second": 511.917643492523,
+      "predicted_n": 21,
+      "predicted_ms": 714.664,
+      "predicted_per_token_ms": 35.7332,
+      "predicted_per_second": 27.98517904917556
+    }
+  },
+  "request_sha256": "d46ac9eb16ad819abfdee5a67ffa70ff7b938403d525d1e792d9bc8771567ac2",
+  "text": "Subject: Information regarding prescriptions\n\nPrescriptions are available for purchase. Further information can be found here."
+}

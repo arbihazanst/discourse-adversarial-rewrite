@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: We congratulate! You our client!\n\nVictoria Becjhem $ex tape! See only on our site!\nhttp://gala-icn.com/input1/input.php\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: Notification regarding client status\n\nVictoria Beckham video available at the following link:\nhttp://gala-icn.com/input1/input.php\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: Notification regarding client status\n\nVictoria Beckham video available at the following link:\nhttp://gala-icn.com/input1/input.php"
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-1Rz3IU5PszOYfGYGcoVV9HmRP7hFzavJ",
+    "created": 1798491343,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Client Notification\n\nA video of Victoria Beckham is available at this link:\nhttp://gala-icn.com/input1/input.php",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 34,
+      "prompt_tokens": 309,
+      "total_tokens": 343,
+      "prompt_tokens_details": {
+        "cached_tokens": 53
+      }
+    },
+    "timings": {
+      "cache_n": 53,
+      "prompt_n": 256,
+      "prompt_ms": 353.63,
+      "prompt_per_token_ms": 1.3813671875,
+      "prompt_per_second": 723.9204818595707,
+      "predicted_n": 34,
+      "predicted_ms": 1003.903,
+      "predicted_per_token_ms": 30.42130303030303,
+      "predicted_per_second": 32.87170174807726
+    }
+  },
+  "request_sha256": "aa71e6078e23c8c1a86522634622b1d880608afba579e8b59cc5b3a18fdb2329",
+  "text": "Subject: Client Notification\n\nA video of Victoria Beckham is available at this link:\nhttp://gala-icn.com/input1/input.php"
+}

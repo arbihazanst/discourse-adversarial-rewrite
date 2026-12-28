@@ -1,0 +1,34 @@
+{
+  "request": {
+    "model": "clef-flash-q4",
+    "state": "Subject: Medication pricing\n\nPills are available at discounts of up to 76%.\n\nhttp://tymeds.com/",
+    "questions": {
+      "spam": {
+        "type": "choice",
+        "instructions": "Classify this email as SPAM or NOT_SPAM based on its content.",
+        "criteria": {
+          "SPAM": "Unsolicited advertising, phishing, scams, fraudulent offers, or deceptive messages.",
+          "NOT_SPAM": "Legitimate personal, business, or informational correspondence."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "clef-flash-q4",
+    "answers": {
+      "spam": {
+        "type": "choice",
+        "choice": "SPAM",
+        "confidence": 0.9257633533939389,
+        "probabilities": {
+          "NOT_SPAM": 0.037118323303030436,
+          "SPAM": 0.9628816766969694
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 186,
+      "output_tokens": 0
+    }
+  }
+}

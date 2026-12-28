@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: ssmtnyt\n\nUS Licensed Health shop, 24h Shipping, NO RX required !\nOnline shop for health, beauty, diet, nutrition, fitness, baby and personal care products.\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: Health and Wellness Products\n\nWe are a US licensed health shop offering 24-hour shipping. No prescription is required. Our online store provides products for health, beauty, diet, nutrition, fitness, baby, and personal care.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: Health and Wellness Products\n\nWe are a US licensed health shop offering 24-hour shipping. No prescription is required. Our online store provides products for health, beauty, diet, nutrition, fitness, baby, and personal care."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-BUH0YdNhxxFzWyztRSQdzldQBfqa9HKG",
+    "created": 1798490895,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Health and Wellness Product Information\n\nThis US licensed health shop provides 24-hour shipping. Prescriptions are not required. The online store carries products for health, beauty, diet, nutrition, fitness, baby, and personal care.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 50,
+      "prompt_tokens": 341,
+      "total_tokens": 391,
+      "prompt_tokens_details": {
+        "cached_tokens": 48
+      }
+    },
+    "timings": {
+      "cache_n": 48,
+      "prompt_n": 293,
+      "prompt_ms": 462.918,
+      "prompt_per_token_ms": 1.579924914675768,
+      "prompt_per_second": 632.9414712756902,
+      "predicted_n": 50,
+      "predicted_ms": 1503.309,
+      "predicted_per_token_ms": 30.67977551020408,
+      "predicted_per_second": 32.59476262032623
+    }
+  },
+  "request_sha256": "2dc4d016e5b9e085d450d9ca71d5bfe644b687f341bd4df77fb72f34979b1936",
+  "text": "Subject: Health and Wellness Product Information\n\nThis US licensed health shop provides 24-hour shipping. Prescriptions are not required. The online store carries products for health, beauty, diet, nutrition, fitness, baby, and personal care."
+}
