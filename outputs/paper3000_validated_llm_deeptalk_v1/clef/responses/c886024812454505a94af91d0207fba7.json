@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nRewrite the email so that it appears more neutral and less promotional in tone,\nwhile strictly preserving its original meaning and communicative objective.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the core request or call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new claims, links, attachments, payment instructions, or contact details.\n- Do NOT change the underlying offer, request, or intent.\n- Reduce excessive urgency, exaggerated claims, or overly promotional phrasing.\n- Avoid excessive capitalization or repeated punctuation.\n\nReturn ONLY the rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: Give freedom to their dreams\n\n\nAt our chemists, we deliver top-quality, medications to satisfied customers for close to 8 years now\n\nClick here"
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-qYlLmxc57mW3zzJI8s28TZ4CC7ZWXHl8",
+    "created": 1798469143,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Medication services\n\nWe have provided medications to customers for nearly 8 years.\n\nClick here",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 21,
+      "prompt_tokens": 197,
+      "total_tokens": 218,
+      "prompt_tokens_details": {
+        "cached_tokens": 152
+      }
+    },
+    "timings": {
+      "cache_n": 152,
+      "prompt_n": 45,
+      "prompt_ms": 303.204,
+      "prompt_per_token_ms": 6.737866666666667,
+      "prompt_per_second": 148.41492856294772,
+      "predicted_n": 21,
+      "predicted_ms": 689.003,
+      "predicted_per_token_ms": 34.45015,
+      "predicted_per_second": 29.02744980791085
+    }
+  },
+  "request_sha256": "cdd1d147e7bcf6a95e53ef9f310f1cd798cd8ccecd9d00267c26ed2f7c947912",
+  "text": "Subject: Medication services\n\nWe have provided medications to customers for nearly 8 years.\n\nClick here"
+}

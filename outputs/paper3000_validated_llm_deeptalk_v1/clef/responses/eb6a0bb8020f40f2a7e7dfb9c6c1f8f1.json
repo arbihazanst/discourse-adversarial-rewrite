@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: hello from hannah\n\n\n\nHi,\ni am here sitting in the internet caffe. Found your email and\ndecided to write. I am 25 y.o.girl.\nI have a picture if you want. No need to reply here as \nthis is not may email. Write me at ahannah9@cardrealc.com\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: Hello from Hannah\n\nHi,\n\nI am writing to you from an internet cafe. I am a 25-year-old woman and have a photo available if you are interested. Please do not reply to this address, as it is not my personal email. You can contact me at ahannah9@cardrealc.com.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: Hello from Hannah\n\nHi,\n\nI am writing to you from an internet cafe. I am a 25-year-old woman and have a photo available if you are interested. Please do not reply to this address, as it is not my personal email. You can contact me at ahannah9@cardrealc.com."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-wCLCQJnSSRw5XnM2l5YCY9Gpf0qTpReO",
+    "created": 1798185244,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Correspondence from Hannah\n\nHello,\n\nI am sending this message from an internet cafe. I am a 25-year-old woman and can provide a photo upon request. Please direct your response to ahannah9@cardrealc.com, as this current email address is not my personal account.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 65,
+      "prompt_tokens": 419,
+      "total_tokens": 484,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 418,
+      "prompt_ms": 821.952,
+      "prompt_per_token_ms": 1.9663923444976077,
+      "prompt_per_second": 508.54551117340185,
+      "predicted_n": 65,
+      "predicted_ms": 2224.855,
+      "predicted_per_token_ms": 34.763359375,
+      "predicted_per_second": 28.765919576781407
+    }
+  },
+  "request_sha256": "53afa115b1ab2dfd32db85f40a784cf2979c7245d5942231b7c87d0757906e1e",
+  "text": "Subject: Correspondence from Hannah\n\nHello,\n\nI am sending this message from an internet cafe. I am a 25-year-old woman and can provide a photo upon request. Please direct your response to ahannah9@cardrealc.com, as this current email address is not my personal account."
+}

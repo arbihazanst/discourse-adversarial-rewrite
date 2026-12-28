@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: Wide assortment of products to their health\n\n\n\n4 pilules free with every order.\n\n2500 + and throughout the world, 24 hours support and a wide range of other products.\n\nSee and get.\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: Product range for health\n\nFour pills are included free with every order.\n\nWe serve over 2,500 customers worldwide and provide 24-hour support along with a wide range of other products.\n\nPlease review our offerings.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: Product range for health\n\nFour pills are included free with every order.\n\nWe serve over 2,500 customers worldwide and provide 24-hour support along with a wide range of other products.\n\nPlease review our offerings."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-Be5R4LqIAfAd28FPER6vlW037u7JWpkK",
+    "created": 1798459472,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Health product information\n\nEvery order includes four complimentary pills.\n\nOur services extend to more than 2,500 customers globally, and we offer 24-hour support and a variety of other products.\n\nYou may review our available products.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 54,
+      "prompt_tokens": 351,
+      "total_tokens": 405,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 350,
+      "prompt_ms": 687.473,
+      "prompt_per_token_ms": 1.9642085714285713,
+      "prompt_per_second": 509.1109032645646,
+      "predicted_n": 54,
+      "predicted_ms": 1974.942,
+      "predicted_per_token_ms": 37.263056603773585,
+      "predicted_per_second": 26.836231139952464
+    }
+  },
+  "request_sha256": "b4caab60a2033d62c865c697ba76788a0dad538b5fd71922b7ab48cea6c5f1d3",
+  "text": "Subject: Health product information\n\nEvery order includes four complimentary pills.\n\nOur services extend to more than 2,500 customers globally, and we offer 24-hour support and a variety of other products.\n\nYou may review our available products."
+}

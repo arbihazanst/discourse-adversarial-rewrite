@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: You have an E-Card from...?\n\n\nYour flatmate is delivering you an Ecard from FreePostcardOnline.com.\n\nTo get your message, goto the following link.\n\nhttp://FreePostcardOnline.com/?b6e92ded5e55\n\n(c) 2004-2008 FreePostcardOnline.com.\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: E-Card notification\n\nYour flatmate has sent you an e-card via FreePostcardOnline.com.\n\nYou may view the message at the following link:\nhttp://FreePostcardOnline.com/?b6e92ded5e55\n\n(c) 2004-2008 FreePostcardOnline.com.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: E-Card notification\n\nYour flatmate has sent you an e-card via FreePostcardOnline.com.\n\nYou may view the message at the following link:\nhttp://FreePostcardOnline.com/?b6e92ded5e55\n\n(c) 2004-2008 FreePostcardOnline.com."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-sEgknDFqSo1vGybXJIqstOHOgB2zDaqZ",
+    "created": 1798473296,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Notification of an e-card\n\nAn e-card from FreePostcardOnline.com has been sent to you by your flatmate.\n\nThe message is available at this link:\nhttp://FreePostcardOnline.com/?b6e92ded5e55\n\n(c) 2004-2008 FreePostcardOnline.com.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 81,
+      "prompt_tokens": 436,
+      "total_tokens": 517,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 435,
+      "prompt_ms": 662.015,
+      "prompt_per_token_ms": 1.5218735632183908,
+      "prompt_per_second": 657.0848092565878,
+      "predicted_n": 81,
+      "predicted_ms": 2727.571,
+      "predicted_per_token_ms": 34.0946375,
+      "predicted_per_second": 29.330125595264068
+    }
+  },
+  "request_sha256": "cb17b5860ff4e7e74f4b885ca4a837a12393b86795249cbe9e62f1d8b8dfae6e",
+  "text": "Subject: Notification of an e-card\n\nAn e-card from FreePostcardOnline.com has been sent to you by your flatmate.\n\nThe message is available at this link:\nhttp://FreePostcardOnline.com/?b6e92ded5e55\n\n(c) 2004-2008 FreePostcardOnline.com."
+}

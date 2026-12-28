@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: nan\n\n Be with me and over 2.300.000 players playing the casino and receive 300 Euros free on your first deposit.\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: First Deposit Offer\n\nJoin over 2,300,000 players at the casino and receive 300 Euros on your first deposit.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: First Deposit Offer\n\nJoin over 2,300,000 players at the casino and receive 300 Euros on your first deposit."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-FWw77XFR6nM20qHFxDjFvQlZl8Y5uZMS",
+    "created": 1798185305,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Casino Deposit Information\n\nThere are over 2,300,000 players at the casino. A 300 Euro bonus is available on the first deposit.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 39,
+      "prompt_tokens": 306,
+      "total_tokens": 345,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 305,
+      "prompt_ms": 539.247,
+      "prompt_per_token_ms": 1.768022950819672,
+      "prompt_per_second": 565.6035174975475,
+      "predicted_n": 39,
+      "predicted_ms": 1328.703,
+      "predicted_per_token_ms": 34.96586842105263,
+      "predicted_per_second": 28.599318282565783
+    }
+  },
+  "request_sha256": "5f6d69b8479e1a87e901a613da73a3dc298a1efd6d1db2f5a9b7f5ebdeb4340c",
+  "text": "Subject: Casino Deposit Information\n\nThere are over 2,300,000 players at the casino. A 300 Euro bonus is available on the first deposit."
+}

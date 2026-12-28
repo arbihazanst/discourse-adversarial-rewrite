@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: A greeting from ...\n\n\nYour neighbour has made you an Ecard at SuperLettercard.com.\n\nTo Enjoy your Ecard, click on the following link.\n\nhttp://SuperLettercard.com/?703a3b01bdad81\n\n(c) 2006-2008 SuperLettercard.com.\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: Notification from SuperLettercard.com\n\nA neighbor has created an Ecard for you at SuperLettercard.com.\n\nYou may view your Ecard by clicking the following link:\nhttp://SuperLettercard.com/?703a3b01bdad81\n\n(c) 2006-2008 SuperLettercard.com.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: Notification from SuperLettercard.com\n\nA neighbor has created an Ecard for you at SuperLettercard.com.\n\nYou may view your Ecard by clicking the following link:\nhttp://SuperLettercard.com/?703a3b01bdad81\n\n(c) 2006-2008 SuperLettercard.com."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-y7zfZFstbI0o356Anpawlfl9MLB8RMcx",
+    "created": 1798186551,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Ecard notification from SuperLettercard.com\n\nAn Ecard has been created for you by a neighbor at SuperLettercard.com.\n\nThe Ecard is available at the following link:\nhttp://SuperLettercard.com/?703a3b01bdad81\n\n(c) 2006-2008 SuperLettercard.com.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 83,
+      "prompt_tokens": 438,
+      "total_tokens": 521,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 437,
+      "prompt_ms": 723.428,
+      "prompt_per_token_ms": 1.655441647597254,
+      "prompt_per_second": 604.0684076369729,
+      "predicted_n": 83,
+      "predicted_ms": 4933.735,
+      "predicted_per_token_ms": 60.1675,
+      "predicted_per_second": 16.62026841733494
+    }
+  },
+  "request_sha256": "9b7cf5e2e4e437ea8e8e647e9f4521cbf966606c2abd3881f73ee0c06d3ed1bc",
+  "text": "Subject: Ecard notification from SuperLettercard.com\n\nAn Ecard has been created for you by a neighbor at SuperLettercard.com.\n\nThe Ecard is available at the following link:\nhttp://SuperLettercard.com/?703a3b01bdad81\n\n(c) 2006-2008 SuperLettercard.com."
+}

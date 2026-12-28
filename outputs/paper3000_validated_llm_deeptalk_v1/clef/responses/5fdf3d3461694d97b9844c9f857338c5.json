@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: did you miss me\n\nHello! I am bored tonight. I am nice girl that would like to chat with you. Email me at Sarah@morerd.com only, because I am using my friend's email to write this. Hope you like my pictures.\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: Hello\n\nHello, I would like to chat with you. Please email me at Sarah@morerd.com, as I am using a friend's email account to send this message. I hope you enjoy the pictures.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: Hello\n\nHello, I would like to chat with you. Please email me at Sarah@morerd.com, as I am using a friend's email account to send this message. I hope you enjoy the pictures."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-L59YPJwm507Z69BJ5Qk6NtLQrUcj9cyt",
+    "created": 1798181995,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Correspondence\n\nHello, I am interested in chatting with you. Please contact me at Sarah@morerd.com, as this message is being sent from a friend's email account. I hope you find the pictures agreeable.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 48,
+      "prompt_tokens": 352,
+      "total_tokens": 400,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 351,
+      "prompt_ms": 693.113,
+      "prompt_per_token_ms": 1.9746809116809119,
+      "prompt_per_second": 506.41093155084377,
+      "predicted_n": 48,
+      "predicted_ms": 1744.188,
+      "predicted_per_token_ms": 37.11038297872341,
+      "predicted_per_second": 26.9466364864338
+    }
+  },
+  "request_sha256": "f1716b38bfe509702c68b061a568666a9515b43cf2827721525bff573c3afcad",
+  "text": "Subject: Correspondence\n\nHello, I am interested in chatting with you. Please contact me at Sarah@morerd.com, as this message is being sent from a friend's email account. I hope you find the pictures agreeable."
+}

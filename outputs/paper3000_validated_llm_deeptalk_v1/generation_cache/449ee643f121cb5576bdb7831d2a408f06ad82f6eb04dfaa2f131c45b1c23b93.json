@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: Greetings from...?\n\n\nYour neighbor has issued you a greeting at YourLettercard.com.\n\nTo view your card, click on the following link.\n\nhttp://YourLettercard.com/?ee713076a3db5\n\n(c) 2003-2008 YourLettercard.com.\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: Notification from YourLettercard.com\n\nYou have received a greeting from a neighbor at YourLettercard.com.\n\nTo view the card, please use the following link:\nhttp://YourLettercard.com/?ee713076a3db5\n\n(c) 2003-2008 YourLettercard.com.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: Notification from YourLettercard.com\n\nYou have received a greeting from a neighbor at YourLettercard.com.\n\nTo view the card, please use the following link:\nhttp://YourLettercard.com/?ee713076a3db5\n\n(c) 2003-2008 YourLettercard.com."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-0jFcPAP56GZw0KOjpzwsyw7em1GbNRbN",
+    "created": 1798476100,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Message from YourLettercard.com\n\nA greeting has been sent to you via YourLettercard.com.\n\nThe card can be accessed at the following link:\nhttp://YourLettercard.com/?ee713076a3db5\n\n(c) 2003-2008 YourLettercard.com.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 76,
+      "prompt_tokens": 428,
+      "total_tokens": 504,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 427,
+      "prompt_ms": 663.312,
+      "prompt_per_token_ms": 1.5534238875878221,
+      "prompt_per_second": 643.7392961381672,
+      "predicted_n": 76,
+      "predicted_ms": 3489.972,
+      "predicted_per_token_ms": 46.53296,
+      "predicted_per_second": 21.4901437604657
+    }
+  },
+  "request_sha256": "449ee643f121cb5576bdb7831d2a408f06ad82f6eb04dfaa2f131c45b1c23b93",
+  "text": "Subject: Message from YourLettercard.com\n\nA greeting has been sent to you via YourLettercard.com.\n\nThe card can be accessed at the following link:\nhttp://YourLettercard.com/?ee713076a3db5\n\n(c) 2003-2008 YourLettercard.com."
+}

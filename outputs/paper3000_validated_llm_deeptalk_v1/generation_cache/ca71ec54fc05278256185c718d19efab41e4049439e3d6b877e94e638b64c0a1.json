@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: Someone sent you an Ecard.\n\n\nYour flatmate cares enough to send you the very best from\nSuperGreetingcard.com.\n\nTo view your card, go to the link provided here.\n\nhttp://SuperGreetingcard.com/?0a75e9702d440c\n\n(c) 2002-2008 SuperGreetingcard.com.\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: You have received an ecard.\n\nYour flatmate has sent you a card from SuperGreetingcard.com.\n\nYou may view the card at the following link:\nhttp://SuperGreetingcard.com/?0a75e9702d440c\n\n(c) 2002-2008 SuperGreetingcard.com.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: You have received an ecard.\n\nYour flatmate has sent you a card from SuperGreetingcard.com.\n\nYou may view the card at the following link:\nhttp://SuperGreetingcard.com/?0a75e9702d440c\n\n(c) 2002-2008 SuperGreetingcard.com."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-Xu5SBWezo1bXZ795kKHhhjK029qgni1r",
+    "created": 1798472073,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Notification of an ecard\n\nA card from SuperGreetingcard.com has been sent to you by your flatmate.\n\nThe card is available at this link:\nhttp://SuperGreetingcard.com/?0a75e9702d440c\n\n(c) 2002-2008 SuperGreetingcard.com.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 79,
+      "prompt_tokens": 445,
+      "total_tokens": 524,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 444,
+      "prompt_ms": 679.209,
+      "prompt_per_token_ms": 1.52975,
+      "prompt_per_second": 653.7015852263443,
+      "predicted_n": 79,
+      "predicted_ms": 3389.058,
+      "predicted_per_token_ms": 43.44946153846154,
+      "predicted_per_second": 23.015244944170327
+    }
+  },
+  "request_sha256": "ca71ec54fc05278256185c718d19efab41e4049439e3d6b877e94e638b64c0a1",
+  "text": "Subject: Notification of an ecard\n\nA card from SuperGreetingcard.com has been sent to you by your flatmate.\n\nThe card is available at this link:\nhttp://SuperGreetingcard.com/?0a75e9702d440c\n\n(c) 2002-2008 SuperGreetingcard.com."
+}

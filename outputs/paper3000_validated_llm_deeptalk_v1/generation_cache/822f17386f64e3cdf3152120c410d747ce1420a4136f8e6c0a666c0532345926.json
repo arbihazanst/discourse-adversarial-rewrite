@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: You have received an eCard\n\n\nYour flatmate asked us to send you this card from OldPostcardShop.com.\n\nTo Enjoy your Ecard, follow the link below.\n\nhttp://OldPostcardShop.com/?7a5a9b689077573383\n\n(c) 2006-2008 OldPostcardShop.com.\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: eCard notification\n\nYour flatmate has sent you a card via OldPostcardShop.com.\n\nYou can view the eCard at the following link:\nhttp://OldPostcardShop.com/?7a5a9b689077573383\n\n(c) 2006-2008 OldPostcardShop.com.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: eCard notification\n\nYour flatmate has sent you a card via OldPostcardShop.com.\n\nYou can view the eCard at the following link:\nhttp://OldPostcardShop.com/?7a5a9b689077573383\n\n(c) 2006-2008 OldPostcardShop.com."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-ym2yuf3JeRt4jbyyuxkUfwCfmq4OFuAM",
+    "created": 1798477881,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Notification of eCard\n\nA card has been sent to you by your flatmate through OldPostcardShop.com.\n\nThe eCard is available at this link:\nhttp://OldPostcardShop.com/?7a5a9b689077573383\n\n(c) 2006-2008 OldPostcardShop.com.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 86,
+      "prompt_tokens": 456,
+      "total_tokens": 542,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 455,
+      "prompt_ms": 691.715,
+      "prompt_per_token_ms": 1.5202527472527474,
+      "prompt_per_second": 657.7853595772825,
+      "predicted_n": 86,
+      "predicted_ms": 2883.018,
+      "predicted_per_token_ms": 33.917858823529414,
+      "predicted_per_second": 29.482993168963915
+    }
+  },
+  "request_sha256": "822f17386f64e3cdf3152120c410d747ce1420a4136f8e6c0a666c0532345926",
+  "text": "Subject: Notification of eCard\n\nA card has been sent to you by your flatmate through OldPostcardShop.com.\n\nThe eCard is available at this link:\nhttp://OldPostcardShop.com/?7a5a9b689077573383\n\n(c) 2006-2008 OldPostcardShop.com."
+}

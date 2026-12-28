@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: Boss\n\n2008 Best Selling Luxury Shoes\nPrice: $130.00- $180.00\nEnter\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: Boss\n\n2008 Best Selling Luxury Shoes\nPrice: $130.00 - $180.00\nEnter\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: Boss\n\n2008 Best Selling Luxury Shoes\nPrice: $130.00 - $180.00\nEnter"
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-kmq0a6Eqkg3QBRgZnOuq1voKVdhGarg5",
+    "created": 1798470900,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Boss\n\n2008 best selling luxury shoes\nPrice: $130.00 - $180.00\nEnter",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 33,
+      "prompt_tokens": 298,
+      "total_tokens": 331,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 297,
+      "prompt_ms": 526.95,
+      "prompt_per_token_ms": 1.7742424242424244,
+      "prompt_per_second": 563.6208368915457,
+      "predicted_n": 33,
+      "predicted_ms": 1094.932,
+      "predicted_per_token_ms": 34.216625,
+      "predicted_per_second": 29.22555921280956
+    }
+  },
+  "request_sha256": "9354cdc4a59fe58d383435a34fb2aefeff0444b422bed9eb7a38b1bce3b0de6d",
+  "text": "Subject: Boss\n\n2008 best selling luxury shoes\nPrice: $130.00 - $180.00\nEnter"
+}

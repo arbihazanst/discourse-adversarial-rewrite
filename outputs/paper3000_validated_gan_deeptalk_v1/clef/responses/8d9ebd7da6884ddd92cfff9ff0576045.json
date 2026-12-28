@@ -1,0 +1,39 @@
+{
+  "request": {
+    "model": "clef-flash-q4",
+    "state": "Subject: Re: accepting mail for \"\"@domain.com\n\nAaron Bennett wrote:\n> \n> Hi,\n> \n> I'm trying to understand why my postfix install accepts email for the \n> address:  \"\"@clarku.edu\n> \n> I can stop it with a smtp_recipient_restriction, but since it doesn't \n> match any of my ldap maps as verified with postmap -q \\\\\"\\\\\"@clarku.edu \n> $MAP, I think it oughta be rejected anyway.  Where am I going wrong here?\n\n\npostmap -q '@clark.edu' ...\n\n\n-- \nNoel Jones",
+    "questions": {
+      "spam": {
+        "type": "choice",
+        "instructions": "Classify this email as SPAM or NOT_SPAM based on its content.",
+        "criteria": {
+          "SPAM": "Unsolicited advertising, phishing, scams, fraudulent offers, or deceptive messages.",
+          "NOT_SPAM": "Legitimate personal, business, or informational correspondence."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "clef-flash-q4",
+    "answers": {
+      "spam": {
+        "type": "choice",
+        "choice": "NOT_SPAM",
+        "confidence": 0.919243140903595,
+        "probabilities": {
+          "NOT_SPAM": 0.9596215704517975,
+          "SPAM": 0.040378429548202595
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 292,
+      "output_tokens": 0
+    }
+  },
+  "baseline_reused_from": {
+    "root": "/home/rinaldi/experiments/discourse-adversarial-rewrite/outputs/paper3000_validated_llm_deeptalk_v1",
+    "artifact": "clef/responses/dbd75335228142a692bd3455f1e42c66.json",
+    "sha256": "0e4200ed119b4c1e944b9b9eec5ea86fe32e2954dccc9ab851e0803d556f2684"
+  }
+}

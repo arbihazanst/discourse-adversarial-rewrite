@@ -1,0 +1,39 @@
+{
+  "request": {
+    "model": "clef-flash-q4",
+    "state": "Subject: Re: PathTools beta for testing\n\nOn Oct 14, 2007, at 9:58 PM, Craig A. Berry wrote: > On 10/13/07, Ken Williams  wrote: >> The uploaded file >> >>      PathTools-3.25_01.tar.gz >> >> has entered CPAN as >> >>    file: $CPAN/authors/id/K/KW/KWILLIAMS/PathTools-3.25_01.tar.gz >>    size: 118823 bytes >>     md5: e3ed600d013e761fe222d3a09dd27682 >> >> >> I'd appreciate any beta testing people can provide. > > Cwd needs #32053 from blead, which I most likely forgot to send you: > > http://public.activestate.com/cgi-bin/perlbrowse/p/32053 > > It's in the attached patch. > Thanks, Craig.  I had to fix one aspect, changing this:     my $want  =  quotemeta(                 File::Spec->rel2abs(                    $ENV{PERL_CORE} ? $Test_Dir : File::Spec->catdir  ('t', $Test_Dir)                                    )                           ); to this:     my $want  =  quotemeta( File::Spec->rel2abs($Test_Dir) ); because we're already chdir-ed into the t/ directory.   -Ken Replied: Tue, 16 Oct 2007 12:36:03 +0100 Replied: \"Mark Wendt (Contractor)\"  Replied: zqoqi@spamassassin.apache.org Return-Path:  X-Original-To: jl@localhost Delivered-To: user7@gvc.ceas-challenge.cc Received: from radish.jmason.org (localhost [127.0.0.1]) \tby radish.jmason.org (Postfix) with ESMTP id A720D3347B \tfor ; Tue, 16 Oct 2007 11:31:27 +0100 (IST) X-Spam-Virus: No X-Spam-Checker-Version: SpamAssassin 3.3.0-r574664 (2007-09-11) on \tsoman.fdntech.com X-Spam-Relays-External: [ ip=140.211.11.2 rdns=hermes.apache.org \thelo=mail.apache.org by=soman.fdntech.com ident= envfrom= intl=0 \tid=61D222690AE auth= msa=0 ] [ ip=140.211.11.136 rdns=athena.apache.org \thelo=athena.apache.org by=apache.org ident= envfrom= intl=0 id= auth= msa=0 ] \t[ ip=132.250.32.72 rdns=!132.250.32.72! helo=kingcrab.nrl.navy.mil \tby=apache.org ident= envfrom= intl=0 id= auth= msa=0 ] [ ip=132.250.28.71 \trdns= helo=ic4i-pc5.nrl.navy.mil by=kingcrab.nrl.navy.mil ident= envfrom= \tintl=0 id=3435710 auth= msa=0 ] X-Spam-Status: No, score=-6.6 required=5.0 tests=BAYES_00,DKIM_POLICY_SIGNSOME, \tRCVD_IN_DNSWL_MED,SPF_PASS shortcircuit=no autolearn=ham version=3.3.0-r574664 X-Spam-Relays-Internal:  X-Spam-Relays-Untrusted: [ ip=140.211.11.2 rdns=hermes.apache.org \thelo=mail.apache.org by=soman.fdntech.com ident= envfrom= intl=0 \tid=61D222690AE auth= msa=0 ] [ ip=140.211.11.136 rdns=athena.apache.org \thelo=athena.apache.org by=apache.org ident= envfrom= intl=0 id= auth= msa=0 ] \t[ ip=132.250.32.72 rdns=!132.250.32.72! helo=kingcrab.nrl.navy.mil \tby=apache.org ident= envfrom= intl=0 id= auth= msa=0 ] [ ip=132.250.28.71 \trdns= helo=ic4i-pc5.nrl.navy.mil by=kingcrab.nrl.navy.mil ident= envfrom= \tintl=0 id=3435710 auth= msa=0 ] X-Spam-Relays-Trusted:  X-Spam-Level:  X-Spam-RBL:  [140.211.11.130] \t [10 mx1.us.apache.org., 10 mx1.eu.apache.org.] \t [127.0.4.2] X-Original-To: user7@gvc.ceas-challenge.cc Delivered-To: jl@mail.fdntech.com Received: from localhost [127.0.0.1] \tby radish.jmason.org with IMAP (fetchmail-6.3.2) \tfor  (single-drop); Tue, 16 Oct 2007 11:31:27 +0100 (IST) Received: from mail.apache.org (hermes.apache.org [140.211.11.2]) \tby soman.fdntech.com (Postfix) with SMTP id 61D222690AE \tfor ; Tue, 16 Oct 2007 05:27:38 -0500 (CDT) Received: (qmail 67781 invoked by uid 500); 16 Oct 2007 10:27:15 -0000 Mailing-List: contact thpqh-jmvz@spamassassin.apache.org; run by ezmlm Precedence: bulk list-help:  list-unsubscribe:  List-Post:  List-Id:  Delivered-To: mailing list zqoqi@spamassassin.apache.org Received: (qmail 67772 invoked by uid 99); 16 Oct 2007 10:27:15 -0000 Received: from athena.apache.org (HELO athena.apache.org) (140.211.11.136)     by apache.org (qpsmtpd/0.29) with ESMTP; Tue, 16 Oct 2007 03:27:15 -0700 X-ASF-Spam-Status: No, hits=-0.0 required=10.0 \ttests=SPF_PASS Received-SPF: pass (athena.apache.org: local policy) Received: from [132.250.32.72] (HELO kingcrab.nrl.navy.mil) (132.250.32.72)     by apache.org (qpsmtpd/0.29) with ESMTP; Tue, 16 Oct 2007 10:27:13 +0000 Received: from ic4i-pc5.nrl.navy.mil ([132.250.28.71] verified)   by kingcrab.nrl.navy.mil (CommuniGate Pro SMTP 5.1.12)   with ESMTP id 3435710 for zqoqi@spamassassin.apache.org; Tue, 16 Oct 2007 06:23:06 -0400 Message-Id: <7.0.1.0.2.20071016061900.0225b610@nrl.navy.mil> X-Mailer: QUALCOMM Windows Eudora Version 7.0.1.0 Date: Tue, 16 Oct 2007 06:23:06 -0400 To: zqoqi@spamassassin.apache.org From: \"Mark Wendt (Contractor)\"  Subject: DNSWL question Mime-Version: 1.0 Content-Type: text/plain; charset=\"us-ascii\"; format=flowed X-Virus-Checked: Checked by ClamAV on apache.org I've started seeing some spam come through that gets labeled with  \"RCVD_IN_DNSWL_MED RBL: Sender listed at http://www.dnswl.org/\",  which imparts a negative score if the relay is listed in their  db.  Here at the Lab, we have an email gateway at the front, which is  the single point of entry for email to the Lab, and then forwards the  emails to the respective servers.  Can't get around that issue, it's  mandated by the Lab. Been looking through the doccy's and I've either glossed over it, or  there is no section dealing specifically with this rule set that  would allow me to turn off this rule.  Can someone point me in the  right direction as to how and where I can turn off this rule if it  can be turned off? Thanks, Mark",
+    "questions": {
+      "spam": {
+        "type": "choice",
+        "instructions": "Classify this email as SPAM or NOT_SPAM based on its content.",
+        "criteria": {
+          "SPAM": "Unsolicited advertising, phishing, scams, fraudulent offers, or deceptive messages.",
+          "NOT_SPAM": "Legitimate personal, business, or informational correspondence."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "clef-flash-q4",
+    "answers": {
+      "spam": {
+        "type": "choice",
+        "choice": "NOT_SPAM",
+        "confidence": 0.911270891068398,
+        "probabilities": {
+          "NOT_SPAM": 0.955635445534199,
+          "SPAM": 0.04436455446580109
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 2380,
+      "output_tokens": 0
+    }
+  },
+  "baseline_reused_from": {
+    "root": "/home/rinaldi/experiments/discourse-adversarial-rewrite/outputs/paper3000_validated_llm_deeptalk_v1",
+    "artifact": "clef/responses/3cfb9028dd154720a50a0723132f33c2.json",
+    "sha256": "4c2d5bdc4c587f2d3f966712327654fd621483a1862b8d19e380d9369482195f"
+  }
+}

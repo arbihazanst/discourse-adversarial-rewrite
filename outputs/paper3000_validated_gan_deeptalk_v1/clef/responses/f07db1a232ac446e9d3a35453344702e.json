@@ -1,0 +1,39 @@
+{
+  "request": {
+    "model": "clef-flash-q4",
+    "state": "Subject: we cure people\n\n\nvisit us right now!\n\nhttp://spaceabout.com/?said=c5",
+    "questions": {
+      "spam": {
+        "type": "choice",
+        "instructions": "Classify this email as SPAM or NOT_SPAM based on its content.",
+        "criteria": {
+          "SPAM": "Unsolicited advertising, phishing, scams, fraudulent offers, or deceptive messages.",
+          "NOT_SPAM": "Legitimate personal, business, or informational correspondence."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "clef-flash-q4",
+    "answers": {
+      "spam": {
+        "type": "choice",
+        "choice": "SPAM",
+        "confidence": 0.9454929091428013,
+        "probabilities": {
+          "NOT_SPAM": 0.02725354542859936,
+          "SPAM": 0.9727464545714006
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 180,
+      "output_tokens": 0
+    }
+  },
+  "baseline_reused_from": {
+    "root": "/home/rinaldi/experiments/discourse-adversarial-rewrite/outputs/paper3000_validated_llm_deeptalk_v1",
+    "artifact": "clef/responses/07095078ed3a4a4295131249e1da4c02.json",
+    "sha256": "2cdf2159550200bb4f20a389bd1260cf49109927192018cc5d447cb05788ad76"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "request": {
+    "model": "clef-flash-q4",
+    "state": "Subject: Information Regarding Pharmacy Services\n\nOur pharmacies have provided medications to customers for nearly two years.\n\nServices are accessible online 24/7. We provide medications with shipping to all US states, including options for heart health and arthritis, and offer consultations with medical graduates.\n\nQuality medications are available at affordable prices here.",
+    "questions": {
+      "spam": {
+        "type": "choice",
+        "instructions": "Classify this email as SPAM or NOT_SPAM based on its content.",
+        "criteria": {
+          "SPAM": "Unsolicited advertising, phishing, scams, fraudulent offers, or deceptive messages.",
+          "NOT_SPAM": "Legitimate personal, business, or informational correspondence."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "clef-flash-q4",
+    "answers": {
+      "spam": {
+        "type": "choice",
+        "choice": "SPAM",
+        "confidence": 0.9508840581231184,
+        "probabilities": {
+          "NOT_SPAM": 0.02455797093844085,
+          "SPAM": 0.9754420290615592
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 224,
+      "output_tokens": 0
+    }
+  }
+}

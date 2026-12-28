@@ -1,0 +1,34 @@
+{
+  "request": {
+    "model": "clef-flash-q4",
+    "state": "Subject: Pharmacy Pricing Information\n\nWe are offering FDA-approved medications available through our online pharmacy. By purchasing directly from us, you can avoid the additional overhead and licensing costs associated with retail drugstores.\n\nOur current pricing is as follows:\nVPRNXL - $31.8\nCiwerlis professional - $4.17\nLeviertra Professional - $4.97\n\nYou can find more information at http://believecold.com",
+    "questions": {
+      "spam": {
+        "type": "choice",
+        "instructions": "Classify this email as SPAM or NOT_SPAM based on its content.",
+        "criteria": {
+          "SPAM": "Unsolicited advertising, phishing, scams, fraudulent offers, or deceptive messages.",
+          "NOT_SPAM": "Legitimate personal, business, or informational correspondence."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "clef-flash-q4",
+    "answers": {
+      "spam": {
+        "type": "choice",
+        "choice": "SPAM",
+        "confidence": 0.9598233350707843,
+        "probabilities": {
+          "NOT_SPAM": 0.02008833246460781,
+          "SPAM": 0.9799116675353922
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 252,
+      "output_tokens": 0
+    }
+  }
+}

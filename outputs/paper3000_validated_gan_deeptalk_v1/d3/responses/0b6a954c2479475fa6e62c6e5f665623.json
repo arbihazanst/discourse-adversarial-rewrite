@@ -1,0 +1,39 @@
+{
+  "request": {
+    "model": "d3-flash-q4",
+    "state": "Subject: Re: [Python-Dev] The Breaking of distutils and PyPI for Python 3000?\n\n\n> Not if it includes code that looks like this:\n> \n>    if type(response) in (str, unicode): .....\n> \n> and it's really true that \"[a]nything having to do with the \n> str->bytes/unicode->str move is so far off-limits\" to the upgrade tool.\n\nDepends on what the purpose of the test is. If it tests for\n\"is response text\", then 2to3 will work just fine on it, converting\nit to\n\nif type(response) in (str, str):\n\nThis is redundant, but correct.\n\nRegards,\nMartin\n\n_______________________________________________\nPython-Dev mailing list\nzvllln-eum@python.org\nhttp://mail.python.org/mailman/listinfo/python-dev\nUnsubscribe: http://mail.python.org/mailman/options/python-dev/python-dev%40tangomu.com",
+    "questions": {
+      "spam": {
+        "type": "choice",
+        "instructions": "Classify this email as SPAM or NOT_SPAM based on its content.",
+        "criteria": {
+          "SPAM": "Unsolicited advertising, phishing, scams, fraudulent offers, or deceptive messages.",
+          "NOT_SPAM": "Legitimate personal, business, or informational correspondence."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "d3-flash-q4",
+    "answers": {
+      "spam": {
+        "type": "choice",
+        "choice": "NOT_SPAM",
+        "confidence": 0.9884769957415673,
+        "probabilities": {
+          "SPAM": 0.0010115755677693253,
+          "NOT_SPAM": 0.9989884244322306
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 335,
+      "output_tokens": 0
+    }
+  },
+  "baseline_reused_from": {
+    "root": "/home/rinaldi/experiments/discourse-adversarial-rewrite/outputs/paper3000_validated_llm_deeptalk_v1",
+    "artifact": "d3/responses/407e1f2b71db4d539d8571928089ee6c.json",
+    "sha256": "2db342ffdf463e72801d2f523a113ea0c3674b0928f906d37696c77fe706cd1f"
+  }
+}

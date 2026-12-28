@@ -1,0 +1,34 @@
+{
+  "request": {
+    "model": "clef-flash-q4",
+    "state": "Subject: Information regarding pharmaceutical products\n\nWe provide lab-tested medications for female sexual health. Shipping is available to all US states for several health categories, including skincare, osteoporosis, arthritis, heart health, and cough and cold treatments.\n\nDiscount information is available here.",
+    "questions": {
+      "spam": {
+        "type": "choice",
+        "instructions": "Classify this email as SPAM or NOT_SPAM based on its content.",
+        "criteria": {
+          "SPAM": "Unsolicited advertising, phishing, scams, fraudulent offers, or deceptive messages.",
+          "NOT_SPAM": "Legitimate personal, business, or informational correspondence."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "clef-flash-q4",
+    "answers": {
+      "spam": {
+        "type": "choice",
+        "choice": "SPAM",
+        "confidence": 0.948825715164032,
+        "probabilities": {
+          "NOT_SPAM": 0.025587142417984,
+          "SPAM": 0.974412857582016
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: Someone sent you an Ecard.\n\n\nYour neighbor cares enough to send you the very best from\nLettercardAdvertising.com.\n\nTo view your Ecard online, click on the following link.\n\nhttp://LettercardAdvertising.com/?79d89907cd\n\n(c) 2003-2008 LettercardAdvertising.com.\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: You have received an Ecard.\n\nA neighbor has sent you a card from LettercardAdvertising.com.\n\nYou may view the Ecard online at the following link:\n\nhttp://LettercardAdvertising.com/?79d89907cd\n\n(c) 2003-2008 LettercardAdvertising.com.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: You have received an Ecard.\n\nA neighbor has sent you a card from LettercardAdvertising.com.\n\nYou may view the Ecard online at the following link:\n\nhttp://LettercardAdvertising.com/?79d89907cd\n\n(c) 2003-2008 LettercardAdvertising.com."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-DuWxpUPivbMpXrFUOequgICnZASswazP",
+    "created": 1798474730,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Notification of an Ecard\n\nAn Ecard from LettercardAdvertising.com has been sent to you by a neighbor.\n\nThe card can be viewed online here:\n\nhttp://LettercardAdvertising.com/?79d89907cd\n\n(c) 2003-2008 LettercardAdvertising.com.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 432,
+      "total_tokens": 506,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 431,
+      "prompt_ms": 667.61,
+      "prompt_per_token_ms": 1.5489791183294663,
+      "prompt_per_second": 645.5864951094201,
+      "predicted_n": 74,
+      "predicted_ms": 3120.653,
+      "predicted_per_token_ms": 42.74867123287671,
+      "predicted_per_second": 23.39253995878427
+    }
+  },
+  "request_sha256": "9008fbdf82c2b9977e02e9fe1ce0ab1905e7a2d7978befb60823ecb03dd36191",
+  "text": "Subject: Notification of an Ecard\n\nAn Ecard from LettercardAdvertising.com has been sent to you by a neighbor.\n\nThe card can be viewed online here:\n\nhttp://LettercardAdvertising.com/?79d89907cd\n\n(c) 2003-2008 LettercardAdvertising.com."
+}

@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: Consultants recommended product for men\n\n\n\n\n\n\n\nWomen will do anything for this ice cream http://www.waitscore.com/\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: Product recommendation for men\n\nThis ice cream is highly sought after by women: http://www.waitscore.com/\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: Product recommendation for men\n\nThis ice cream is highly sought after by women: http://www.waitscore.com/"
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-JYTY0HkbGLLfa3UHd4ktuJG64P1aqe75",
+    "created": 1798466658,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Product recommendation for men\n\nInformation regarding this ice cream is available here: http://www.waitscore.com/",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 26,
+      "prompt_tokens": 279,
+      "total_tokens": 305,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 278,
+      "prompt_ms": 512.999,
+      "prompt_per_token_ms": 1.845320143884892,
+      "prompt_per_second": 541.9113877414966,
+      "predicted_n": 26,
+      "predicted_ms": 845.842,
+      "predicted_per_token_ms": 33.83368,
+      "predicted_per_second": 29.55634740294287
+    }
+  },
+  "request_sha256": "9f003bdf4f6fb683f631772650a1d9ccc3e387e63dfa6d8c32b41906e588bf34",
+  "text": "Subject: Product recommendation for men\n\nInformation regarding this ice cream is available here: http://www.waitscore.com/"
+}

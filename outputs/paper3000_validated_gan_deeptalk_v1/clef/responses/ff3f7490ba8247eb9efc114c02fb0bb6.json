@@ -1,0 +1,39 @@
+{
+  "request": {
+    "model": "clef-flash-q4",
+    "state": "Subject: Your Account with Google AdWords.\n\n---------------------------\n---------------------------\n----------------------\nDear Advertiser,\n\nWe were unable to process your payment.\n\nYour ads will be suspended soon unless we can process your payment.\n\nTo prevent your ads from being suspended, please update your payment information.\n\nPlease sign into your account and update your payment information.\n\nWe look forward to providing you with the most effective advertising available.\n\nThank you for advertising with Google AdWords. \n\n\n-------------------------------------------------------\n-------------------------\n------------------",
+    "questions": {
+      "spam": {
+        "type": "choice",
+        "instructions": "Classify this email as SPAM or NOT_SPAM based on its content.",
+        "criteria": {
+          "SPAM": "Unsolicited advertising, phishing, scams, fraudulent offers, or deceptive messages.",
+          "NOT_SPAM": "Legitimate personal, business, or informational correspondence."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "clef-flash-q4",
+    "answers": {
+      "spam": {
+        "type": "choice",
+        "choice": "SPAM",
+        "confidence": 0.7520118431656964,
+        "probabilities": {
+          "NOT_SPAM": 0.12399407841715174,
+          "SPAM": 0.8760059215828482
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 265,
+      "output_tokens": 0
+    }
+  },
+  "baseline_reused_from": {
+    "root": "/home/rinaldi/experiments/discourse-adversarial-rewrite/outputs/paper3000_validated_llm_deeptalk_v1",
+    "artifact": "clef/responses/9a33ef74c7344f5488731005ecafc6c7.json",
+    "sha256": "2288484b4b21db1716191b691ac6a77690494a692787f92e6764005dc0193856"
+  }
+}

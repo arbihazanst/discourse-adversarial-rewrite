@@ -1,0 +1,39 @@
+{
+  "request": {
+    "model": "d3-flash-q4",
+    "state": "Subject: Re: Muliple Site single domain\n\nWerner vd Merwe:\n> If I understand you correctly, you assign each user that is at a\n> remote branch with an alternate email address, and specify the\n> postfix server for that domain in transport?\n\nAll servers receive mail for ervv@example.com, but they need to\nknow where each user's mailbox is, so the idea is to use aliases\nthat map ervv@example.com to user@servername.example.com.  This\naliasing happens without changing the addresses from/to/cc/etc.\nmessage headers.\n\nOnce the alias is expanded, the mail is either delivered on the\nserver itself (servername.example.com is its own name) or forwarded\nto the machine servername.example.com.\n\nFor consistency these aliases need to be shared among all the\nservers that accept mail for user@example.com. Something like LDAP\nor SQL would do the job.\n\nThe above works because the delivery is controlled by the envelope\nsender address, not by information in the message header.\n\n\tWietse",
+    "questions": {
+      "spam": {
+        "type": "choice",
+        "instructions": "Classify this email as SPAM or NOT_SPAM based on its content.",
+        "criteria": {
+          "SPAM": "Unsolicited advertising, phishing, scams, fraudulent offers, or deceptive messages.",
+          "NOT_SPAM": "Legitimate personal, business, or informational correspondence."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "d3-flash-q4",
+    "answers": {
+      "spam": {
+        "type": "choice",
+        "choice": "NOT_SPAM",
+        "confidence": 0.9961746412395472,
+        "probabilities": {
+          "SPAM": 0.0002899197222511169,
+          "NOT_SPAM": 0.9997100802777488
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 343,
+      "output_tokens": 0
+    }
+  },
+  "baseline_reused_from": {
+    "root": "/home/rinaldi/experiments/discourse-adversarial-rewrite/outputs/paper3000_validated_llm_deeptalk_v1",
+    "artifact": "d3/responses/b689777d070745738f7bee625e4bdcdd.json",
+    "sha256": "749957461209ef8444859f2cd8831b86eec97b80dc8c39b4cedf011f842d21d7"
+  }
+}

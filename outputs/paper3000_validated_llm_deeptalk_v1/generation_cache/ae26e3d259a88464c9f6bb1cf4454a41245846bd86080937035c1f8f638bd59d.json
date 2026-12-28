@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: This is for you.\n\n\nYour neighbor has sent you a custom card from YourLettercard.com.\n\nTo view your Ecard online, goto the following link.\n\nhttp://YourLettercard.com/?e3d7703a3b01bdad8\n\n(c) 2001-2008 YourLettercard.com.\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: Notification of a custom card\n\nA neighbor has sent you a custom card via YourLettercard.com.\n\nYou may view your Ecard online at the following link:\nhttp://YourLettercard.com/?e3d7703a3b01bdad8\n\n(c) 2001-2008 YourLettercard.com.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: Notification of a custom card\n\nA neighbor has sent you a custom card via YourLettercard.com.\n\nYou may view your Ecard online at the following link:\nhttp://YourLettercard.com/?e3d7703a3b01bdad8\n\n(c) 2001-2008 YourLettercard.com."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-w7bgWOWNAJmJyAMyxqXbDHtYpAhf7nu4",
+    "created": 1798477210,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Digital card notification\n\nYou have received a custom card from a neighbor via YourLettercard.com.\n\nThe card can be viewed online here:\nhttp://YourLettercard.com/?e3d7703a3b01bdad8\n\n(c) 2001-2008 YourLettercard.com.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 76,
+      "prompt_tokens": 442,
+      "total_tokens": 518,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 441,
+      "prompt_ms": 674.869,
+      "prompt_per_token_ms": 1.5303151927437642,
+      "prompt_per_second": 653.4601530074725,
+      "predicted_n": 76,
+      "predicted_ms": 2571.184,
+      "predicted_per_token_ms": 34.282453333333336,
+      "predicted_per_second": 29.1694410046111
+    }
+  },
+  "request_sha256": "ae26e3d259a88464c9f6bb1cf4454a41245846bd86080937035c1f8f638bd59d",
+  "text": "Subject: Digital card notification\n\nYou have received a custom card from a neighbor via YourLettercard.com.\n\nThe card can be viewed online here:\nhttp://YourLettercard.com/?e3d7703a3b01bdad8\n\n(c) 2001-2008 YourLettercard.com."
+}

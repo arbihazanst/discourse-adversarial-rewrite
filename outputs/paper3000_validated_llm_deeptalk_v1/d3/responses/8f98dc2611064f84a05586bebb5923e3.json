@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: You've received an E-Greeting\n\n\nSomebody made you this card from DigitalAudioPostcard.com.\n\nIf you want to see your Ecard, follow the link below.\n\nhttp://DigitalAudioPostcard.com/?44c604a1e290b516c\n\n(c) 2001-2008 DigitalAudioPostcard.com.\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: E-Greeting notification\n\nYou have received a card from DigitalAudioPostcard.com.\n\nYou may view the card by following this link:\nhttp://DigitalAudioPostcard.com/?44c604a1e290b516c\n\n(c) 2001-2008 DigitalAudioPostcard.com.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: E-Greeting notification\n\nYou have received a card from DigitalAudioPostcard.com.\n\nYou may view the card by following this link:\nhttp://DigitalAudioPostcard.com/?44c604a1e290b516c\n\n(c) 2001-2008 DigitalAudioPostcard.com."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-GAOMlCkZ9U9Qsm5CoW3cl5ICtqo9RkLQ",
+    "created": 1798474248,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Notification of an E-Greeting\n\nA card has been sent to you via DigitalAudioPostcard.com.\n\nThe card is available at the following link:\nhttp://DigitalAudioPostcard.com/?44c604a1e290b516c\n\n(c) 2001-2008 DigitalAudioPostcard.com.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 83,
+      "prompt_tokens": 447,
+      "total_tokens": 530,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 446,
+      "prompt_ms": 671.241,
+      "prompt_per_token_ms": 1.50502466367713,
+      "prompt_per_second": 664.440938500479,
+      "predicted_n": 83,
+      "predicted_ms": 2819.01,
+      "predicted_per_token_ms": 34.37817073170732,
+      "predicted_per_second": 29.088226008421394
+    }
+  },
+  "request_sha256": "23b11510d684174235afc56e67915111132d593400a4a3f557c9abec790b52c2",
+  "text": "Subject: Notification of an E-Greeting\n\nA card has been sent to you via DigitalAudioPostcard.com.\n\nThe card is available at the following link:\nhttp://DigitalAudioPostcard.com/?44c604a1e290b516c\n\n(c) 2001-2008 DigitalAudioPostcard.com."
+}

@@ -1,0 +1,39 @@
+{
+  "request": {
+    "model": "clef-flash-q4",
+    "state": "Subject: [opensuse] How to Fix Compiz Package Dependency Errors on One-Click Install - suspect borked package db.\n\nI've fallen and I can't get up. I think I borked my Compiz / package / version\ninfo in the local package database. I've been through the guidelines I can find\non line & I'm lost. Would appreciate some guidance on how to undo the muddle.\n\n* What's a good plan for un-borking this before I ignorantly flail around some more?\n\n* What are these YAST dependency errors telling me? Is there a \"what this means\"\nguide somewhere I'm not finding?\n\n* Is there somewhere I haven't found yet that explains all this?\n\n\nCurrent state:\n\n* Clean install of OpenSuSE 10.3, all patches / updates accepted to date.\n\n* YAST reports all the compiz-related packages are absent.\n\n* Repositories enables are; Main (OSS), Main (NON-OSS), NVIDIA & Main Update\n\n* I deleted zypp.db after getting down to only those four repositories, to force\na rebuild of that database.\n\n* Attempting to install with one-click in the current state generates a boatload\nof dependency errors starting with this (entire error set is at the bottom of\nthis message):\n\nCannot install compiz-fusion-plugins-extra, because it is conflicting with\ncompiz-fusion-plugins-main\n    A conflict over compiz-fusion-plugins-git (compiz-fusion-plugins-git)\nrequires the removal of\ncompiz-fusion-plugins-extra-0.6.9_git080208-1.1.i586[X11:XGL] which is scheduled\nfor installation\n    === compiz-fusion-plugins-extra-0.6.9_git080208-1.1.i586[X11:XGL] ===\n        compiz-fusion-plugins-extra-0.6.9_git080208-1.1.i586[X11:XGL] will be\ninstalled by another application. (ApplLow/ApplHigh)\n        compiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] is needed\nby compiz-fusion-plugins-extra-0.6.9_git080208-1.1.i586[X11:XGL]\n(compiz-fusion-plugins-main == 0.6.9_git080208-1.1)\n    === compiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] ===\n    15 more...\n\n\n\nOrigins:\n\nFollowing the online instructions at OpenSuSE.org I ran an install of the\nCompiz-related packages via YAST with Pacman and KDE-community repositories -\nleft over from installing rich media, and I gotta-have me my K-eyes.\n\nThat install produced Compiz \"kinda\" working - wouldn't auto-start, bunch of\nsketchy messages on launch, turning it off thereafter leaves window decoration\npartially Compiz, partially not.\n\nWhen I realized what I'd done, I backed out the packages & and attempted install\nvia one-click with just the SuSE repositories enabled. When that didn't work I\nfollowed the suggestions to delete zypp.db, to force it to rebuild. No joy.\n\nI have installed Compiz successfully via one-click on a separate TEST partition.\nWorks great. Never did install DVD or KEyes on TEST, which got it out of synch\nwith my working partition, kind of defeating the purpose of the test install.\nDumb of me.\n\nHelp appreciated. I'm glad to write up the solution in n00b-friendly form - I've\nbeen looking for ways to contribute.\n\n\nThanks,\n\n\n- Jim\n\n\n\n\nComplete YAST Errors from attempted One-Click Install of Compiz.\n\n#### YaST2 conflicts list - generated 2008-02-12 19:10:06 ####\n\nCannot install compiz-fusion-plugins-extra, because it is conflicting with\ncompiz-fusion-plugins-main\n    A conflict over compiz-fusion-plugins-git (compiz-fusion-plugins-git)\nrequires the removal of\ncompiz-fusion-plugins-extra-0.6.9_git080208-1.1.i586[X11:XGL] which is scheduled\nfor installation\n    === compiz-fusion-plugins-extra-0.6.9_git080208-1.1.i586[X11:XGL] ===\n        compiz-fusion-plugins-extra-0.6.9_git080208-1.1.i586[X11:XGL] will be\ninstalled by another application. (ApplLow/ApplHigh)\n        compiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] is needed\nby compiz-fusion-plugins-extra-0.6.9_git080208-1.1.i586[X11:XGL]\n(compiz-fusion-plugins-main == 0.6.9_git080208-1.1)\n    === compiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] ===\n    15 more...\n            compiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] will be\ninstalled by another application. (ApplLow/ApplHigh)\n            coreutils-6.9-43.i586 is needed by\ncompiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] (coreutils == 6.9-43)\n            fillup-1.42-179.i586 is needed by\ncompiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] (fillup == 1.42-179)\n            libxslt-1.1.20-41.i586 is needed by\ncompiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] (libxslt.so.1)\n            libxml2-2.6.30-4.2.i586 is needed by\ncompiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] (libxml2.so.2)\n            glib2-2.14.1-4.2.i586 is needed by\ncompiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] (libglib-2.0.so.0)\n            startup-notification-0.9-15.i586 is needed by\ncompiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL]\n(libstartup-notification-1.so.0)\n            cairo-1.4.10-25.2.i586 is needed by\ncompiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] (libcairo.so.2)\n            Mesa-7.0.1-18.i586 is needed by\ncompiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] (libGLU.so.1)\n            libjpeg-6.2.0-812.i586 is needed by\ncompiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] (libjpeg.so.62)\n            pango-1.18.2-4.i586 is needed by\ncompiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] (libpango-1.0.so.0)\n            gconf2-2.20.0-4.i586 is needed by\ncompiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] (/usr/bin/gconftool-2)\n            bash-3.2-61.i586 is needed by\ncompiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] (/bin/sh)\n            compiz-fusion-plugins-main-0.6.9_git080208-1.1.i586[X11:XGL] is\nneeded by compiz-fusion-plugins-extra-0.6.9_git080208-1.1.i586[X11:XGL]\n(compiz-fusion-plugins-main == 0.6.9_git080208-1.1)\n        (null)\n    Conflict Resolution:\n        ( ) do not install compiz-fusion-plugins-extra\n        ( ) do not install compiz-fusion-plugins-main\n        ( ) Ignore this conflict of compiz-fusion-plugins-extra\n\n#### YaST2 conflicts list END ###\n\n\n\n\n\n\n\n\n\n-- \nJim Bullock, Rare Bird Enterprises, \"Conscious Development\"\nLinkedIn: http://www.linkedin.com/in/rarebirdenterprises\n\nListen to a round table of experts in these books from Dorset House:\nRoundtable on Project Management, http://www.dorsethouse.com/books/rpm.html\nRoundtable on Technical Leadership, http://www.dorsethouse.com/books/rtl.html",
+    "questions": {
+      "spam": {
+        "type": "choice",
+        "instructions": "Classify this email as SPAM or NOT_SPAM based on its content.",
+        "criteria": {
+          "SPAM": "Unsolicited advertising, phishing, scams, fraudulent offers, or deceptive messages.",
+          "NOT_SPAM": "Legitimate personal, business, or informational correspondence."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "clef-flash-q4",
+    "answers": {
+      "spam": {
+        "type": "choice",
+        "choice": "NOT_SPAM",
+        "confidence": 0.8856859156567183,
+        "probabilities": {
+          "NOT_SPAM": 0.9428429578283591,
+          "SPAM": 0.05715704217164093
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 2422,
+      "output_tokens": 0
+    }
+  },
+  "baseline_reused_from": {
+    "root": "/home/rinaldi/experiments/discourse-adversarial-rewrite/outputs/paper3000_validated_llm_deeptalk_v1",
+    "artifact": "clef/responses/d6f81e9c433141c7ab4f9c7392866e23.json",
+    "sha256": "3103bc2e6973935059afcd042657c3e24e883f30b91d8d6eaa609294633cd57d"
+  }
+}

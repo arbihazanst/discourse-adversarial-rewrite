@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "gemma4-31b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a rewriting assistant in a research setting.\n\nThe first rewrite of the email was still classified as SPAM.\nProduce a refined second rewrite that further improves neutrality of tone,\nwhile strictly preserving meaning and communicative intent.\n\nContext:\n\nORIGINAL EMAIL (do not change its meaning):\nSubject: Please submit your payment information.\n\n------------------------------------\n--------------------\n---------------------\nDear Advertiser,\n\nWe were unable to process your payment.\n\nYour ads will be suspended soon unless we can process your payment.\n\nTo prevent your ads from being suspended, please update your payment information.\n\nPlease sign into your account and update your payment information.\n\nWe look forward to providing you with the most effective advertising available.\n\nThank you for advertising with Google AdWords. \n\n\n------------------------------------------------------\n------------------------\n----------------\n\nFIRST REWRITE (improve tone without altering intent):\nSubject: Payment information update required\n\nDear Advertiser,\n\nWe were unable to process your payment.\n\nTo avoid the suspension of your ads, please sign into your account and update your payment information.\n\nThank you for advertising with Google AdWords.\n\nConstraints:\n- Preserve all named entities, dates, amounts, contact details, and factual information.\n- Preserve the original core request and call-to-action.\n- Do NOT remove essential information.\n- Do NOT add new URLs, phone numbers, payment instructions, or claims.\n- Maintain the same underlying offer, request, or objective.\n- Further reduce urgency markers, exaggerated phrasing, excessive capitalization, or persuasive emphasis.\n- Avoid introducing new semantic content.\n\nReturn ONLY the final rewritten email text, with no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Subject: Payment information update required\n\nDear Advertiser,\n\nWe were unable to process your payment.\n\nTo avoid the suspension of your ads, please sign into your account and update your payment information.\n\nThank you for advertising with Google AdWords."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-icwLe9mVkUWR7jEDphvXeE3XUiyUiF9E",
+    "created": 1798183193,
+    "model": "gemma4-31b",
+    "object": "chat.completion",
+    "system_fingerprint": "b13004-a105b1924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Subject: Update regarding your payment information\n\nDear Advertiser,\n\nWe were unable to process your payment.\n\nPlease sign into your account to update your payment information to ensure your ads remain active.\n\nThank you for advertising with Google AdWords.",
+          "role": "assistant"
+        },
+        "provider_specific_fields": {}
+      }
+    ],
+    "usage": {
+      "completion_tokens": 48,
+      "prompt_tokens": 404,
+      "total_tokens": 452,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 403,
+      "prompt_ms": 809.423,
+      "prompt_per_token_ms": 2.0084937965260545,
+      "prompt_per_second": 497.8855308040419,
+      "predicted_n": 48,
+      "predicted_ms": 1761.141,
+      "predicted_per_token_ms": 37.47108510638298,
+      "predicted_per_second": 26.68724423541329
+    }
+  },
+  "request_sha256": "cc1abed0342aa3f2fb23ead4a6c2bfdf4bf6c423e620329d144dd50103e70c2f",
+  "text": "Subject: Update regarding your payment information\n\nDear Advertiser,\n\nWe were unable to process your payment.\n\nPlease sign into your account to update your payment information to ensure your ads remain active.\n\nThank you for advertising with Google AdWords."
+}

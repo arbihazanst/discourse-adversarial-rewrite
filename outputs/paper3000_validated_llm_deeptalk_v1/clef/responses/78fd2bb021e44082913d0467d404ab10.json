@@ -1,0 +1,34 @@
+{
+  "request": {
+    "model": "clef-flash-q4",
+    "state": "Subject: Inquiry regarding meeting\n\nHello, I am interested in chatting with you this afternoon. Please contact me at Lauren@morerd.com, as I am using a friend's email account to send this message. Would you be interested in seeing some pictures of me?",
+    "questions": {
+      "spam": {
+        "type": "choice",
+        "instructions": "Classify this email as SPAM or NOT_SPAM based on its content.",
+        "criteria": {
+          "SPAM": "Unsolicited advertising, phishing, scams, fraudulent offers, or deceptive messages.",
+          "NOT_SPAM": "Legitimate personal, business, or informational correspondence."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "clef-flash-q4",
+    "answers": {
+      "spam": {
+        "type": "choice",
+        "choice": "SPAM",
+        "confidence": 0.8196271365079826,
+        "probabilities": {
+          "NOT_SPAM": 0.09018643174600861,
+          "SPAM": 0.9098135682539913
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 212,
+      "output_tokens": 0
+    }
+  }
+}

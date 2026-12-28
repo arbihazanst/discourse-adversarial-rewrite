@@ -1,0 +1,34 @@
+{
+  "request": {
+    "model": "d3-flash-q4",
+    "state": "Subject: Payment processing issue for your account\n\nDear Advertiser,\n\nWe were unable to process your payment.\n\nYour ads will be suspended if payment cannot be processed. To prevent this, please sign into your account and update your payment information.\n\nThank you for advertising with Google AdWords.",
+    "questions": {
+      "spam": {
+        "type": "choice",
+        "instructions": "Classify this email as SPAM or NOT_SPAM based on its content.",
+        "criteria": {
+          "SPAM": "Unsolicited advertising, phishing, scams, fraudulent offers, or deceptive messages.",
+          "NOT_SPAM": "Legitimate personal, business, or informational correspondence."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "d3-flash-q4",
+    "answers": {
+      "spam": {
+        "type": "choice",
+        "choice": "NOT_SPAM",
+        "confidence": 0.01077659797746544,
+        "probabilities": {
+          "SPAM": 0.4389625084479745,
+          "NOT_SPAM": 0.5610374915520255
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 185,
+      "output_tokens": 0
+    }
+  }
+}

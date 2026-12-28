@@ -1,0 +1,39 @@
+{
+  "request": {
+    "model": "clef-flash-q4",
+    "state": "Subject: [Bug 5686] add OSBF/Winnow as an alternative to Bayes\n\nhttp://issues.apache.org/SpamAssassin/show_bug.cgi?id=5686\n\n\n\n\n\n------- Additional Comments From user7@gvc.ceas-challenge.cc  2007-10-22 07:10 -------\n(In reply to comment #7)\n> 2. the effect of less training data, which is the real issue -- can OSBF do a\n> better job with tiny amounts of training, than our existing Bayes impl?\n\nresults from the weekend's testing of this.  I ran the 10fold cross-validation\ndriver with \"--learnprob 0.1 --randseed 23\" -- ie. train on only 10% of the\nmessages -- and got these histograms:\n\nSVN trunk:\n\nThreshold optimization for hamcutoff=0.30, spamcutoff=0.70: cost=$252.30\nTotal ham:spam:   19764:18144\nFP:     0 0.000%    FN:   155 0.854%\nUnsure:   973 2.567%     (ham:    24 0.121%    spam:   949 5.230%)\nTCRs:              l=1 16.435    l=5 16.435    l=9 16.435\nSUMMARY: 0.30/0.70  fp     0 fn   155 uh    24 us   949    c 252.30\n\nSCORE  NUMHIT   DETAIL     OVERALL HISTOGRAM  (. = ham, # = spam)\n0.000 (99.676%) ..........|.......................................................\n0.000 ( 0.645%) ########  |\n0.040 ( 0.040%)           |\n0.040 ( 0.055%) #         |\n0.080 ( 0.040%)           |\n0.080 ( 0.022%)           |\n0.120 ( 0.030%)           |\n0.120 ( 0.050%) #         |\n0.160 ( 0.035%)           |\n0.160 ( 0.022%)           |\n0.200 ( 0.040%)           |\n0.200 ( 0.028%)           |\n0.240 ( 0.015%)           |\n0.240 ( 0.033%)           |\n0.280 ( 0.020%)           |\n0.280 ( 0.077%) #         |\n0.320 ( 0.015%)           |\n0.320 ( 0.061%) #         |\n0.360 ( 0.015%)           |\n0.360 ( 0.044%) #         |\n0.400 ( 0.015%)           |\n0.400 ( 0.121%) #         |\n0.440 ( 0.035%)           |\n0.440 ( 0.198%) ##        |\n0.480 ( 0.020%)           |\n0.480 ( 3.919%) ##########|##\n0.520 ( 0.314%) ####      |\n0.560 ( 0.165%) ##        |\n0.600 ( 0.149%) ##        |\n0.640 ( 0.077%) #         |\n0.680 ( 0.215%) ###       |\n0.720 ( 0.116%) #         |\n0.760 ( 0.116%) #         |\n0.800 ( 0.171%) ##        |\n0.840 ( 0.121%) #         |\n0.880 ( 0.193%) ##        |\n0.920 ( 0.336%) ####      |\n0.960 (92.752%) ##########|#######################################################\n\n\nOSBF with EDDC:\n\nSCORE  NUMHIT   DETAIL     OVERALL HISTOGRAM  (. = ham, # = spam)\n0.000 ( 4.007%) ..........|........\n0.040 ( 3.177%) ..........|......\n0.080 (18.787%) ..........|....................................\n0.120 (28.415%) ..........|.......................................................\n0.160 (17.588%) ..........|..................................\n0.160 ( 0.006%)           |\n0.200 (11.369%) ..........|......................\n0.200 ( 0.011%)           |\n0.240 ( 7.357%) ..........|..............\n0.240 ( 0.022%) #         |\n0.280 ( 4.574%) ..........|.........\n0.280 ( 0.033%) #         |\n0.320 ( 3.046%) ..........|......\n0.320 ( 0.127%) ####      |\n0.360 ( 1.184%) ..........|..\n0.360 ( 0.303%) ######### |\n0.400 ( 0.233%) ......... |\n0.400 ( 0.733%) ##########|#\n0.440 ( 0.046%) ..        |\n0.440 ( 0.424%) ##########|#\n0.480 ( 0.207%) ........  |\n0.480 ( 1.560%) ##########|##\n0.520 ( 0.010%)           |\n0.520 ( 1.036%) ##########|##\n0.560 ( 1.565%) ##########|##\n0.600 ( 1.984%) ##########|###\n0.640 ( 5.958%) ##########|#########\n0.680 (20.993%) ##########|###############################\n0.720 (36.795%) ##########|#######################################################\n0.760 (25.143%) ##########|######################################\n0.800 ( 3.213%) ##########|#####\n0.840 ( 0.083%) ##        |\n0.960 ( 0.011%)           |\n\nthe thresholds report looks like this\nThreshold optimization for hamcutoff=0.30, spamcutoff=0.70: cost=$583.00\nTotal ham:spam:   19764:18144\nFP:     0 0.000%    FN:     7 0.039%\nUnsure:  5760 15.195%     (ham:  1838 9.300%    spam:  3922 21.616%)\nTCRs:              l=1 4.618    l=5 4.618    l=9 4.618\nSUMMARY: 0.30/0.70  fp     0 fn     7 uh  1838 us  3922    c 583.00\n\nbut that's unfair, because 0.70 (as you can see from the histogram)\nis right in the middle of most of the ham.  0.56 would be better:\n\nThreshold optimization for hamcutoff=0.38, spamcutoff=0.56: cost=$234.80\nTotal ham:spam:   19764:18144\nFP:     0 0.000%    FN:    55 0.303%\nUnsure:   899 2.372%     (ham:   182 0.921%    spam:   717 3.952%)\nTCRs:              l=1 23.503    l=5 23.503    l=9 23.503\n\nI guess it's good, but it's not stellar :(\n\n\n\n------- You are receiving this mail because: -------\nYou are the assignee for the bug, or are watching the assignee.",
+    "questions": {
+      "spam": {
+        "type": "choice",
+        "instructions": "Classify this email as SPAM or NOT_SPAM based on its content.",
+        "criteria": {
+          "SPAM": "Unsolicited advertising, phishing, scams, fraudulent offers, or deceptive messages.",
+          "NOT_SPAM": "Legitimate personal, business, or informational correspondence."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "clef-flash-q4",
+    "answers": {
+      "spam": {
+        "type": "choice",
+        "choice": "NOT_SPAM",
+        "confidence": 0.7865258566871529,
+        "probabilities": {
+          "NOT_SPAM": 0.8932629283435765,
+          "SPAM": 0.1067370716564236
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 2272,
+      "output_tokens": 0
+    }
+  },
+  "baseline_reused_from": {
+    "root": "/home/rinaldi/experiments/discourse-adversarial-rewrite/outputs/paper3000_validated_llm_deeptalk_v1",
+    "artifact": "clef/responses/594c989900c84abe84bed0f411b51d7d.json",
+    "sha256": "f4327ed8cc0f90a96fa3e545c7c31ec8a9f0097c593aecb7ffd3830d052d4182"
+  }
+}
